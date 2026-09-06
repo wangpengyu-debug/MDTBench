@@ -1,4 +1,51 @@
-openai
-python-dotenv
-google-generativeai
-python-magic
+# MDTBench core environment
+#
+# Tested against the direct-package versions installed in the medpix
+# environment (Python 3.13.2). GPU runtimes and model-specific stacks are
+# intentionally excluded; see the notes at the end of this file.
+
+# Model API clients
+openai==2.43.0
+openrouter==0.10.0
+anthropic==0.104.1
+google-genai==2.6.0
+# Required only by the legacy src/gemini.py client.
+google-generativeai>=0.8,<1
+
+# Configuration, HTTP, and progress reporting
+python-dotenv==1.2.2
+requests==2.32.3
+tqdm==4.67.1
+
+# Data processing and evaluator infrastructure
+numpy==2.2.5
+pandas==2.2.3
+scipy==1.15.2
+scikit-learn==1.6.1
+pyarrow==24.0.0
+PyYAML==6.0.2
+jsonschema==4.26.0
+
+# PDF, image, and HTML processing
+PyMuPDF==1.26.7
+Pillow==11.1.0
+beautifulsoup4==4.14.3
+lxml==6.0.0
+# Linux also requires the system libmagic library (for example, libmagic1).
+python-magic>=0.4.27,<1
+
+# Plotting
+matplotlib==3.10.1
+
+
+bert-score==0.3.13
+rouge-score==0.1.2
+sentence-transformers==4.1.0
+nltk==3.9.1
+prettytable==3.17.0
+
+
+ipykernel==6.29.5
+nbformat==5.10.4
+pytest==8.4.2
+
