@@ -1,0 +1,32 @@
+# Secrets
+.env
+.env.*
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+
+# Dataset
+MDTBench_dataset/
+MDTBench_dataset.zip
+
+# Checkpoints / large files
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Results
+results/
+
+# Temporary / audit backup files
+*.orig
+
+# PDFs
+*.pdf
