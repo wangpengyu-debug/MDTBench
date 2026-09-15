@@ -1,0 +1,619 @@
+from __future__ import annotations
+
+import base64
+import csv
+import json
+import logging
+import mimetypes
+import os
+import re
+import sys
+import time
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable, Optional
+
+try:
+    from openrouter import OpenRouter
+    from openrouter.utils.retries import BackoffStrategy, RetryConfig
+except ImportError:
+    OpenRouter = None
+    BackoffStrategy = None
+    RetryConfig = None
+
+PROJECT_ROOT = Path('/srv2/pwan0442/mdt-genai')
+CLASSIFICATION_DIR = PROJECT_ROOT / 'downstream' / 'Classification'
+DATASET_ROOT = PROJECT_ROOT / 'MDTBench_dataset'
+
+MODEL_NAME = 'meta-llama/llama-4-maverick'
+TASK_NAME = 'mdt_assembly'
+SUPPORTED_IMAGE_MIME_TYPES = {'image/jpeg', 'image/png', 'image/webp', 'image/gif'}
+
+OUTPUT_DIR = CLASSIFICATION_DIR / 'outputs' / 'llama4_maverick'
+OUTPUT_JSONL = OUTPUT_DIR / 'mdt_assembly_raw_outputs.jsonl'
+ERRORS_JSONL = OUTPUT_DIR / 'mdt_assembly_errors.jsonl'
+
+# Set TARGET_YEAR to None to process all years.
+TARGET_YEAR: Optional[int] = 2025
+MAX_CASES: Optional[int] = None
+MAX_IMAGES_PER_CASE = 0  # 0 means all available images.
+MAX_ATTEMPTS = 2
+RETRY_BASE_SECONDS = 2.0
+MAX_OUTPUT_TOKENS = 1200
+OVERWRITE = False
+DRY_RUN = False
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s | %(levelname)s | %(message)s',
+    force=True,
+)
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+print('Model:', MODEL_NAME)
+print('Target year:', TARGET_YEAR if TARGET_YEAR is not None else 'all years')
+print('Output:', OUTPUT_JSONL)
+print('Dry run:', DRY_RUN)
+
+
+SYSTEM_PROMPT = """You are a clinical multidisciplinary team triage assistant. Your task is to identify which specialist roles should attend an MDT discussion based only on the provided case summary and case-report images. Do not use unavailable information. Do not infer roles from the benchmark label. Only include clinically justified roles."""
+
+
+@dataclass(frozen=True)
+class ImageRecord:
+    figure_id: str
+    path: Path
+    page: Optional[int]
+    image_index_on_page: Optional[int]
+
+
+@dataclass(frozen=True)
+class CaseRecord:
+    case_id: str
+    case_summary: str
+    images: list[ImageRecord]
+
+
+def normalize_text(value: Any) -> str:
+    if value is None:
+        return ''
+    if isinstance(value, list):
+        value = '\n'.join(str(item) for item in value if item is not None)
+    elif not isinstance(value, str):
+        value = str(value)
+    value = value.replace('\u00ad', '')
+    return re.sub(r'\s+', ' ', value).strip()
+
+
+def safe_case_filename(value: Any) -> str:
+    text = re.sub(r'[^A-Za-z0-9_.-]+', '_', normalize_text(value))
+    return text.strip('_') or 'unknown'
+
+
+def parse_optional_int(value: Any) -> Optional[int]:
+    text = normalize_text(value)
+    if not text:
+        return None
+    try:
+        return int(float(text))
+    except ValueError:
+        return None
+
+
+def resolve_project_path(
+    path_value: Any,
+    relative_value: Any,
+    project_root: Path,
+    dataset_root: Path,
+) -> Optional[Path]:
+    candidates: list[Path] = []
+    path_text = normalize_text(path_value)
+    relative_text = normalize_text(relative_value)
+
+    if path_text and path_text.lower() != 'nan':
+        candidates.append(Path(path_text).expanduser())
+        marker = 'MDTBench_dataset/'
+        if marker in path_text:
+            candidates.append(dataset_root / path_text.split(marker, 1)[1])
+    if relative_text and relative_text.lower() != 'nan':
+        relative_path = Path(relative_text)
+        candidates.extend([relative_path, project_root / relative_path])
+        marker = 'MDTBench_dataset/'
+        if marker in relative_text:
+            candidates.append(dataset_root / relative_text.split(marker, 1)[1])
+
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate.resolve()
+    return candidates[0] if candidates else None
+
+
+def read_json(path: Path) -> dict[str, Any]:
+    with path.open('r', encoding='utf-8') as handle:
+        value = json.load(handle)
+    if not isinstance(value, dict):
+        raise ValueError(f'Expected a JSON object in {path}')
+    return value
+
+
+def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    if not path.exists():
+        return rows
+    with path.open('r', encoding='utf-8') as handle:
+        for line_number, line in enumerate(handle, start=1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError as exc:
+                logging.warning('Ignoring malformed JSONL line %s:%d: %s', path, line_number, exc)
+                continue
+            if isinstance(row, dict):
+                rows.append(row)
+    return rows
+
+
+def append_jsonl(path: Path, row: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('a', encoding='utf-8') as handle:
+        handle.write(json.dumps(row, ensure_ascii=False) + '\n')
+        handle.flush()
+        os.fsync(handle.fileno())
+
+
+def upsert_jsonl(path: Path, row: dict[str, Any], key: str) -> None:
+    rows = [existing for existing in read_jsonl(path) if existing.get(key) != row.get(key)]
+    rows.append(row)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path = path.with_suffix(path.suffix + '.tmp')
+    with temporary_path.open('w', encoding='utf-8') as handle:
+        for existing in rows:
+            handle.write(json.dumps(existing, ensure_ascii=False) + '\n')
+        handle.flush()
+        os.fsync(handle.fileno())
+    temporary_path.replace(path)
+
+
+def timestamp_utc() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def image_sort_key(image: ImageRecord) -> tuple[int, int, str]:
+    return (
+        image.page if image.page is not None else sys.maxsize,
+        image.image_index_on_page if image.image_index_on_page is not None else sys.maxsize,
+        image.figure_id,
+    )
+
+
+def load_images_by_case(
+    dataset_root: Path,
+    publication_year: Optional[int] = None,
+) -> dict[str, list[ImageRecord]]:
+    images_by_case: dict[str, list[ImageRecord]] = {}
+    project_root = dataset_root.parent
+    if publication_year is None:
+        index_paths = sorted((dataset_root / 'runs').glob('*/pdf_image_extraction_index.csv'))
+    else:
+        candidate = dataset_root / 'runs' / str(publication_year) / 'pdf_image_extraction_index.csv'
+        index_paths = [candidate] if candidate.exists() else []
+
+    for index_path in index_paths:
+        with index_path.open('r', encoding='utf-8-sig', newline='') as handle:
+            for row in csv.DictReader(handle):
+                case_id = normalize_text(row.get('doi'))
+                if not case_id:
+                    continue
+                image_path = resolve_project_path(
+                    row.get('image_path'),
+                    row.get('image_path_relative'),
+                    project_root,
+                    dataset_root,
+                )
+                if image_path is None:
+                    continue
+                page = parse_optional_int(row.get('page'))
+                image_index = parse_optional_int(row.get('image_index_on_page'))
+                fallback_id = (
+                    f'page{page}_image{image_index}'
+                    if page is not None and image_index is not None
+                    else f'image_{len(images_by_case.get(case_id, [])) + 1}'
+                )
+                figure_id = normalize_text(row.get('caption_label')) or fallback_id
+                images_by_case.setdefault(case_id, []).append(ImageRecord(
+                    figure_id=figure_id,
+                    path=image_path,
+                    page=page,
+                    image_index_on_page=image_index,
+                ))
+    for images in images_by_case.values():
+        images.sort(key=image_sort_key)
+    return images_by_case
+
+
+def resolve_transcript_path(row: dict[str, Any], dataset_root: Path) -> Path:
+    resolved = resolve_project_path(
+        row.get('transcript_path'),
+        row.get('transcript_path_relative'),
+        dataset_root.parent,
+        dataset_root,
+    )
+    if resolved is not None and resolved.exists():
+        return resolved
+    return (
+        dataset_root
+        / 'transcripts'
+        / normalize_text(row.get('publication_year'))
+        / (normalize_text(row.get('journal')).lower() or 'unknown')
+        / f"{safe_case_filename(row.get('doi'))}.mdt.json"
+    )
+
+
+def iter_cases(
+    dataset_root: Path,
+    publication_year: Optional[int] = None,
+) -> Iterable[tuple[str, Optional[CaseRecord], Optional[Exception]]]:
+    images_by_case = load_images_by_case(dataset_root, publication_year)
+    if publication_year is None:
+        index_paths = sorted((dataset_root / 'runs').glob('*/mdt_index.csv'))
+    else:
+        candidate = dataset_root / 'runs' / str(publication_year) / 'mdt_index.csv'
+        index_paths = [candidate] if candidate.exists() else []
+    if not index_paths:
+        year_detail = f' for year {publication_year}' if publication_year is not None else ''
+        raise FileNotFoundError(f"No mdt_index.csv found{year_detail} under {dataset_root / 'runs'}")
+
+    seen_case_ids: set[str] = set()
+    for index_path in index_paths:
+        with index_path.open('r', encoding='utf-8-sig', newline='') as handle:
+            for row in csv.DictReader(handle):
+                status = normalize_text(row.get('status')).lower()
+                if status and status != 'ok':
+                    continue
+                case_id = normalize_text(row.get('doi'))
+                if not case_id or case_id in seen_case_ids:
+                    continue
+                seen_case_ids.add(case_id)
+                case_images = images_by_case.get(case_id, [])
+                if not case_images:
+                    yield case_id, CaseRecord(case_id=case_id, case_summary='', images=[]), None
+                    continue
+                try:
+                    transcript_path = resolve_transcript_path(row, dataset_root)
+                    if not transcript_path.exists():
+                        raise FileNotFoundError(
+                            f'Transcript not found for case {case_id}: {transcript_path}'
+                        )
+                    transcript = read_json(transcript_path)
+                    case_summary = normalize_text(transcript.get('case_summary'))
+                    if not case_summary:
+                        raise ValueError(f'case_summary is empty for case {case_id}')
+                    case = CaseRecord(
+                        case_id=case_id,
+                        case_summary=case_summary,
+                        images=case_images,
+                    )
+                except Exception as exc:
+                    yield case_id, None, exc
+                    continue
+                yield case_id, case, None
+
+
+def build_case_prompt(case: CaseRecord) -> str:
+    return f"""You are given a clinical case summary and all available case-report images.
+
+Task:
+Predict the specialist roles that should attend the MDT meeting for this case.
+
+Input:
+
+Case summary: {case.case_summary}
+
+Images:
+All available case-report images are attached below. Each image is preceded by its available figure ID.
+
+Instructions:
+
+Output only the predicted specialist roles.
+Use concise role names, e.g. Radiology, Medical Oncology, Surgery, Pathology, Pulmonology, Neurology, Urology, Breast Surgery, Radiation Oncology.
+Include a role only if it is clinically justified by the case evidence.
+Do not include a specialist solely because an imaging modality is present unless that specialist is relevant for interpretation or management.
+Do not include explanations unless the model naturally gives them; we will save the raw output exactly as returned.
+Do not mention uncertainty policies or limitations unless needed.
+
+Expected output format:
+Return one valid JSON object only. Do not include markdown fences or text before or after the JSON.
+The object must contain a predicted_specialists array, and every array item must be a specialist role string.
+
+Required output format:
+{{
+  "predicted_specialists": [
+    "Radiology",
+    "Pulmonology",
+    "Cardiology",
+    "Nuclear Medicine"
+  ]
+}}"""
+
+
+def image_to_data_url(path: Path) -> str:
+    mime_type = mimetypes.guess_type(path.name)[0] or 'application/octet-stream'
+    if mime_type not in SUPPORTED_IMAGE_MIME_TYPES:
+        raise ValueError(f'Unsupported image type {mime_type}')
+    encoded = base64.b64encode(path.read_bytes()).decode('ascii')
+    return f'data:{mime_type};base64,{encoded}'
+
+
+def build_openrouter_content(
+    case: CaseRecord,
+    max_images_per_case: int,
+) -> tuple[list[dict[str, Any]], int]:
+    content: list[dict[str, Any]] = [{'type': 'text', 'text': build_case_prompt(case)}]
+    selected_images = case.images if max_images_per_case == 0 else case.images[:max_images_per_case]
+    if max_images_per_case and len(case.images) > max_images_per_case:
+        logging.warning(
+            'Case %s has %d images; sending the first %d',
+            case.case_id,
+            len(case.images),
+            max_images_per_case,
+        )
+    sent_count = 0
+    for image_number, image in enumerate(selected_images, start=1):
+        if not image.path.exists() or not image.path.is_file():
+            logging.warning('Case %s image is missing: %s', case.case_id, image.path)
+            continue
+        try:
+            image_url = image_to_data_url(image.path)
+        except (OSError, ValueError) as exc:
+            logging.warning('Case %s image could not be read: %s', case.case_id, exc)
+            continue
+        content.append({
+            'type': 'text',
+            'text': f'Image {image_number} metadata: figure_id={image.figure_id}',
+        })
+        content.append({'type': 'image_url', 'image_url': {'url': image_url}})
+        sent_count += 1
+    return content, sent_count
+
+
+class ModelOutputValidationError(RuntimeError):
+    """Raised when the model response does not match the required JSON format."""
+
+
+def validate_model_output(raw_output: str) -> None:
+    try:
+        parsed = json.loads(raw_output)
+    except json.JSONDecodeError as exc:
+        raise ModelOutputValidationError(
+            f'Model output is not valid JSON: {exc.msg} at line '
+            f'{exc.lineno} column {exc.colno}'
+        ) from exc
+    if not isinstance(parsed, dict):
+        raise ModelOutputValidationError('Model output must be a JSON object')
+    if 'predicted_specialists' not in parsed:
+        raise ModelOutputValidationError(
+            'Model output is missing predicted_specialists'
+        )
+    predicted = parsed['predicted_specialists']
+    if not isinstance(predicted, list):
+        raise ModelOutputValidationError(
+            'predicted_specialists must be a JSON array'
+        )
+    if not all(isinstance(role, str) and role.strip() for role in predicted):
+        raise ModelOutputValidationError(
+            'Every predicted_specialists item must be a non-empty string'
+        )
+
+
+def is_retryable_error(exc: Exception) -> bool:
+    if isinstance(exc, ModelOutputValidationError):
+        return True
+    status_code = getattr(exc, 'status_code', None)
+    if status_code in {408, 409, 429}:
+        return True
+    if isinstance(status_code, int) and status_code >= 500:
+        return True
+    name = type(exc).__name__.lower()
+    return any(marker in name for marker in ('connection', 'timeout', 'ratelimit'))
+
+
+def call_llama4_maverick(
+    content: list[dict[str, Any]],
+    max_attempts: int,
+    retry_base_seconds: float,
+    max_output_tokens: int,
+) -> str:
+    if OpenRouter is None:
+        raise RuntimeError(
+            'The OpenRouter Python SDK is not installed. Install it with: '
+            'python -m pip install openrouter'
+        )
+    api_key = os.getenv('OPENROUTER_API_KEY', '').strip()
+    if not api_key:
+        raise RuntimeError('OPENROUTER_API_KEY is not set')
+
+    sdk_retries = RetryConfig(
+        strategy='none',
+        backoff=BackoffStrategy(
+            initial_interval=0,
+            max_interval=0,
+            exponent=1.0,
+            max_elapsed_time=0,
+        ),
+        retry_connection_errors=False,
+    )
+    with OpenRouter(api_key=api_key) as client:
+        for attempt in range(1, max_attempts + 1):
+            try:
+                response = client.chat.send(
+                    model=MODEL_NAME,
+                    messages=[
+                        {'role': 'system', 'content': SYSTEM_PROMPT},
+                        {'role': 'user', 'content': content},
+                    ],
+                    max_tokens=max_output_tokens,
+                    temperature=0,
+                    retries=sdk_retries,
+                )
+                choices = getattr(response, 'choices', None) or []
+                if not choices:
+                    raise ModelOutputValidationError(
+                        f'OpenRouter response contains no choices: {response!r}'
+                    )
+                message = choices[0].message
+                raw_output = getattr(message, 'content', None)
+                if raw_output is None or not str(raw_output).strip():
+                    finish_reason = getattr(choices[0], 'finish_reason', None)
+                    usage = getattr(response, 'usage', None)
+                    raise ModelOutputValidationError(
+                        'OpenRouter returned empty message content. '
+                        f'finish_reason={finish_reason!r}, usage={usage!r}'
+                    )
+                raw_output = str(raw_output)
+                validate_model_output(raw_output)
+                return raw_output
+            except Exception as exc:
+                if attempt >= max_attempts:
+                    raise
+                delay = retry_base_seconds * (2 ** (attempt - 1))
+                logging.warning(
+                    'Retryable API or output-validation error on attempt '
+                    '%d/%d: %s; retrying in %.1fs',
+                    attempt,
+                    max_attempts,
+                    exc,
+                    delay,
+                )
+                time.sleep(delay)
+    raise RuntimeError('OpenRouter retry loop exited unexpectedly')
+
+def error_record(case_id: str, exc: Exception) -> dict[str, Any]:
+    return {
+        'case_id': case_id,
+        'error_type': type(exc).__name__,
+        'error_message': str(exc),
+        'timestamp': timestamp_utc(),
+    }
+
+
+def run_qwen_evaluation(
+    dataset_root: Path = DATASET_ROOT,
+    output_path: Path = OUTPUT_JSONL,
+    errors_path: Path = ERRORS_JSONL,
+    publication_year: Optional[int] = TARGET_YEAR,
+    max_cases: Optional[int] = MAX_CASES,
+    max_images_per_case: int = MAX_IMAGES_PER_CASE,
+    max_attempts: int = MAX_ATTEMPTS,
+    retry_base_seconds: float = RETRY_BASE_SECONDS,
+    max_output_tokens: int = MAX_OUTPUT_TOKENS,
+    overwrite: bool = OVERWRITE,
+    dry_run: bool = DRY_RUN,
+) -> dict[str, int]:
+    dataset_root = dataset_root.expanduser().resolve()
+    output_path = output_path.expanduser().resolve()
+    errors_path = errors_path.expanduser().resolve()
+    if not dry_run:
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.touch(exist_ok=True)
+        errors_path.touch(exist_ok=True)
+
+    completed_case_ids = {
+        normalize_text(row.get('case_id'))
+        for row in read_jsonl(output_path)
+        if normalize_text(row.get('case_id')) and normalize_text(row.get('raw_output'))
+    }
+    logging.info('Dataset root: %s', dataset_root)
+    logging.info('Model: %s', MODEL_NAME)
+    logging.info('Publication year filter: %s', publication_year or 'all years')
+    logging.info('Output: %s', output_path)
+    logging.info('Errors: %s', errors_path)
+    logging.info('Resume state: %d completed cases; overwrite=%s', len(completed_case_ids), overwrite)
+
+    processed = skipped_existing = skipped_no_images = successful = failed = 0
+    try:
+        for case_id, case, load_error in iter_cases(dataset_root, publication_year):
+            if case_id in completed_case_ids and not overwrite:
+                skipped_existing += 1
+                continue
+            if load_error is not None or case is None:
+                if max_cases is not None and processed >= max_cases:
+                    break
+                processed += 1
+                failed += 1
+                error = load_error or RuntimeError('Unknown case-loading error')
+                logging.error('Case %s could not be loaded: %s', case_id, error)
+                if not dry_run:
+                    append_jsonl(errors_path, error_record(case_id, error))
+                continue
+            if not case.images:
+                skipped_no_images += 1
+                logging.info('Skipping case %s: no corresponding images', case.case_id)
+                continue
+            if max_cases is not None and processed >= max_cases:
+                break
+
+            processed += 1
+            logging.info('[%d] Case %s: %d indexed images', processed, case.case_id, len(case.images))
+            try:
+                content, images_sent = build_openrouter_content(case, max_images_per_case)
+                if images_sent == 0:
+                    processed -= 1
+                    skipped_no_images += 1
+                    logging.info('Skipping case %s: no readable images', case.case_id)
+                    continue
+                if dry_run:
+                    logging.info('DRY RUN case=%s images_sent=%d', case.case_id, images_sent)
+                    successful += 1
+                    continue
+                raw_output = call_llama4_maverick(
+                    content,
+                    max_attempts,
+                    retry_base_seconds,
+                    max_output_tokens,
+                )
+                result = {
+                    'case_id': case.case_id,
+                    'model': MODEL_NAME,
+                    'task': TASK_NAME,
+                    'timestamp': timestamp_utc(),
+                    'raw_output': raw_output,
+                }
+                upsert_jsonl(output_path, result, key='case_id')
+                completed_case_ids.add(case.case_id)
+                successful += 1
+                logging.info('Saved case %s (%d images sent)', case.case_id, images_sent)
+            except Exception as exc:
+                failed += 1
+                logging.exception('Case %s failed', case.case_id)
+                if not dry_run:
+                    append_jsonl(errors_path, error_record(case.case_id, exc))
+    except Exception as exc:
+        failed += 1
+        logging.exception('Dataset iteration failed')
+        if not dry_run:
+            append_jsonl(errors_path, error_record('__dataset__', exc))
+
+    summary = {
+        'processed': processed,
+        'successful': successful,
+        'failed': failed,
+        'skipped_existing': skipped_existing,
+        'skipped_no_images': skipped_no_images,
+    }
+    logging.info(
+        'Finished: processed=%d successful=%d failed=%d skipped_existing=%d skipped_no_images=%d dry_run=%s',
+        processed,
+        successful,
+        failed,
+        skipped_existing,
+        skipped_no_images,
+        dry_run,
+    )
+    return summary
+
+
+# This cell performs the configured run. Set DRY_RUN=True above for a no-API test.
+run_summary = run_qwen_evaluation()
+run_summary
+
