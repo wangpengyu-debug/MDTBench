@@ -1,0 +1,33 @@
+{
+  "model": "gemini-3.5-flash",
+  "generation_mode": "r4_gemini_batch_multiturn_top10_cached_natural_v1",
+  "prompt_version": "r4_top10_gemini_implicit_cached_v1",
+  "top_n_specialists": 10,
+  "top_specialists": [
+    "Radiology",
+    "Internal Medicine",
+    "Pathology",
+    "Pharmacy",
+    "Infectious Diseases",
+    "Pulmonology",
+    "Nuclear Medicine",
+    "Neurology",
+    "Medical Oncology",
+    "Pediatrics"
+  ],
+  "cohort_source_cases": 285,
+  "n_reference_tasks": 2426,
+  "n_saved_rows": 2426,
+  "n_missing_generation_rows": 0,
+  "status_counts": {
+    "ok": 2426
+  },
+  "n_cases_with_saved_rows": 285,
+  "files": {
+    "role_specific_r4_generations.csv": "outputs/gemini35_flash_r4_top10/role_specific_r4_generations.csv",
+    "role_specific_r4_generations.jsonl": "outputs/gemini35_flash_r4_top10/role_specific_r4_generations.jsonl",
+    "role_specific_r4_generations_full.jsonl": "outputs/gemini35_flash_r4_top10/role_specific_r4_generations_full.jsonl",
+    "role_specific_r4_references.jsonl": "outputs/gemini35_flash_r4_top10/role_specific_r4_references.jsonl",
+    "role_specific_r4_errors.jsonl": "outputs/gemini35_flash_r4_top10/role_specific_r4_errors.jsonl"
+  }
+}
