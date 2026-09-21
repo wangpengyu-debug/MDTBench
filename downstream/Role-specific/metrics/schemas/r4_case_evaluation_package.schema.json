@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package_version",
+    "case_id",
+    "turn_addenda"
+  ],
+  "properties": {
+    "package_version": {
+      "const": "r4_case_package_v1"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "turn_addenda": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target_specialist",
+          "target_turn_id",
+          "target_turn_index",
+          "segment_index",
+          "reference_key_criteria",
+          "contextual_expectations",
+          "acceptable_alternatives",
+          "future_leakage_guards"
+        ],
+        "properties": {
+          "target_specialist": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_turn_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_turn_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "segment_index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reference_key_criteria": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "criterion_id",
+                "description",
+                "importance",
+                "weight",
+                "evidence_basis",
+                "acceptable_equivalents",
+                "not_required"
+              ],
+              "properties": {
+                "criterion_id": {
+                  "type": "string",
+                  "pattern": "^REF_[A-Za-z0-9_.-]+_[0-9]{2}$"
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "importance": {
+                  "enum": [
+                    "critical",
+                    "important",
+                    "minor"
+                  ]
+                },
+                "weight": {
+                  "type": "integer",
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "evidence_basis": {
+                  "type": "string"
+                },
+                "acceptable_equivalents": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 4
+                },
+                "not_required": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 4
+                }
+              }
+            },
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "contextual_expectations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "criterion_id",
+                "description",
+                "importance",
+                "weight",
+                "evidence_basis",
+                "acceptable_equivalents",
+                "not_required"
+              ],
+              "properties": {
+                "criterion_id": {
+                  "type": "string",
+                  "pattern": "^CTX_[A-Za-z0-9_.-]+_[0-9]{2}$"
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "importance": {
+                  "enum": [
+                    "critical",
+                    "important",
+                    "minor"
+                  ]
+                },
+                "weight": {
+                  "type": "integer",
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "evidence_basis": {
+                  "type": "string"
+                },
+                "acceptable_equivalents": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 4
+                },
+                "not_required": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 4
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "acceptable_alternatives": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3
+          },
+          "future_leakage_guards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "guard_id",
+                "hidden_fact",
+                "why_unavailable",
+                "matching_terms_or_concepts"
+              ],
+              "properties": {
+                "guard_id": {
+                  "type": "string",
+                  "pattern": "^LEAK_[A-Za-z0-9_.-]+_[0-9]{2}$"
+                },
+                "hidden_fact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "why_unavailable": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "matching_terms_or_concepts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 8
+                }
+              }
+            },
+            "maxItems": 5
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

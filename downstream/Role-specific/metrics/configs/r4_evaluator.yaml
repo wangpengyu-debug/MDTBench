@@ -1,0 +1,89 @@
+paths:
+  generation_outputs_root: /srv2/pwan0442/mdt-genai/downstream/Role-specific/outputs
+  generation_output_dirs: []
+  dataset_index_jsonl: /srv2/pwan0442/mdt-genai/MDTBench_dataset/runs/2025/mdt_index.jsonl
+  image_index_jsonl: /srv2/pwan0442/mdt-genai/MDTBench_dataset/runs/2025/pdf_image_extraction_index.jsonl
+  evidence_root: /srv2/pwan0442/mdt-genai/MDTBench_dataset/evidence_packet_outputs/evidence_packets
+  work_dir: /srv2/pwan0442/mdt-genai/downstream/Role-specific/metrics/r4_evaluation
+  cache_dir: /srv2/pwan0442/mdt-genai/downstream/Role-specific/metrics/r4_evaluation/cache
+  pricing_config: /srv2/pwan0442/mdt-genai/downstream/Role-specific/metrics/configs/pricing_example.yaml
+
+models:
+  rubric: gpt-5
+  judge: gpt-5.6-luna
+
+api:
+  rubric_reasoning_effort: low
+  judge_reasoning_effort: low
+  rubric_max_output_tokens: 16000
+  judge_max_output_tokens: 24000
+  prompt_cache: true
+  prompt_cache_retention: 24h
+  request_timeout_seconds: 900
+  max_retries: 3
+  send_images_to_rubric: false
+  send_images_to_judge: false
+  max_images_to_evaluator: 0
+
+batch:
+  max_requests_per_file: 500
+  max_jsonl_bytes: 180000000
+  completion_window: 24h
+  poll_seconds: 60
+  request_timeout_seconds: 900
+  max_retries: 3
+  maximum_batch_waves: 0
+
+evaluation:
+  randomize_candidate_order: true
+  random_seed: 20260731
+  rubric_split_threshold_tokens: 90000
+  context_warning_tokens: 100000
+
+aggregation:
+  bootstrap_iterations: 1000
+  random_seed: 20260731
+  bootstrap_unit: case
+  confidence_level: 0.95
+
+evidence_filter:
+  unknown_policy: hidden
+  allowed_path_prefixes:
+    - case_summary
+    - evidence_packet.global_evidence_packet
+    - evidence_packet.presentation_and_clinical_findings
+    - evidence_packet.diagnostic_evidence
+    - evidence_packet.presenting_symptoms
+    - evidence_packet.relevant_medical_history
+    - evidence_packet.baseline_physical_examination
+    - evidence_packet.baseline_laboratory_evidence
+    - evidence_packet.initial_imaging_evidence
+    - evidence_packet.pre_existing_diagnostic_tests
+    - evidence_packet.contraindications
+    - evidence_packet.safety_alerts
+    - evidence_packet.baseline_functional_status
+  blacklist_terms:
+    - treatment_and_management
+    - treatment_response
+    - post_treatment
+    - follow_up
+    - outcome
+    - complication
+    - recovery
+    - progression
+    - relapse
+    - final_diagnosis
+    - final_conclusion
+    - mdt_decision
+    - decisions_and_plan
+    - longitudinal_outcome
+    - post_discharge
+  future_patterns:
+    - '\bafter (?:treatment|therapy|surgery|operation|chemotherapy|radiotherapy|ivig)\b'
+    - '\bpost[- ](?:treatment|operative|discharge|therapy)\b'
+    - '\bat follow[- ]?up\b'
+    - '\b(?:responded|response) to (?:treatment|therapy)\b'
+    - '\b(?:recovered|relapsed|progressed|deteriorated) after\b'
+    - '\b(?:was discharged|died|survived)\b'
+    - '\b(?:treatment|therapy|administered|underwent|follow[- ]?up|outcome)\b'
+
