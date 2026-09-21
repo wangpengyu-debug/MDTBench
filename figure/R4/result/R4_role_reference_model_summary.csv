@@ -1,0 +1,23 @@
+model,n_cases,n_turns,mean_role_score,mean_reference_content_score,analysis_set,display_name,model_family
+FreedomIntelligence/HuatuoGPT-Vision-34B,269,2281,0.3981100316662323,0.3267255127842589,available_data,HuatuoGPT-34B,Medical LVLM
+ZJU-AI4H/Hulu-Med-30A3,278,2363,0.4979007777841192,0.4295725986056075,available_data,Hulu-Med-30A3,Medical LVLM
+claude-opus-4-8,276,2349,0.7034402608106105,0.650370379584939,available_data,Claude Opus 4.8,Closed-source general
+claude-sonnet-4-6,275,2339,0.5759119451283866,0.5689944241782634,available_data,Claude Sonnet 4.6,Closed-source general
+gemini-3.5-flash,274,2307,0.5069593706080815,0.5627188661649,available_data,Gemini 3.5 Flash,Closed-source general
+gpt-5.5,274,2326,0.8458484132611839,0.6331483518392375,available_data,GPT-5.5,Closed-source general
+lingshu-medical-mllm/Lingshu-32B,275,2306,0.5718245820820812,0.3877031997587071,available_data,Lingshu-32B,Medical LVLM
+meta-llama/llama-4-maverick,277,2340,0.6188233994003918,0.4286357778024444,available_data,Llama 4 Maverick,Open-source general
+qwen/qwen3-vl-235b-a22b-instruct,275,2359,0.4750966955700134,0.5234169038535295,available_data,Qwen3-VL-235B,Open-source general
+qwen/qwen3-vl-30b-a3b-instruct,267,2286,0.3640237171768062,0.5311093215620775,available_data,Qwen3-VL-30B,Open-source general
+FreedomIntelligence/HuatuoGPT-Vision-34B,214,1722,0.4058859193221185,0.33260638574227425,common_turn,HuatuoGPT-34B,Medical LVLM
+ZJU-AI4H/Hulu-Med-30A3,214,1722,0.5004320481747963,0.4299550172372472,common_turn,Hulu-Med-30A3,Medical LVLM
+claude-opus-4-8,214,1722,0.70855349547466,0.6444046194481735,common_turn,Claude Opus 4.8,Closed-source general
+claude-sonnet-4-6,214,1722,0.5785368036570763,0.5688331171345109,common_turn,Claude Sonnet 4.6,Closed-source general
+gemini-3.5-flash,214,1722,0.5046432682418127,0.5606544958461335,common_turn,Gemini 3.5 Flash,Closed-source general
+gpt-5.5,214,1722,0.853111842239166,0.6335562988437553,common_turn,GPT-5.5,Closed-source general
+lingshu-medical-mllm/Lingshu-32B,214,1722,0.5799411994244262,0.389365971813707,common_turn,Lingshu-32B,Medical LVLM
+meta-llama/llama-4-maverick,214,1722,0.6274011790840806,0.434657844413942,common_turn,Llama 4 Maverick,Open-source general
+qwen/qwen3-vl-235b-a22b-instruct,214,1722,0.4775018207055669,0.5189150296728693,common_turn,Qwen3-VL-235B,Open-source general
+qwen/qwen3-vl-30b-a3b-instruct,214,1722,0.3682238639371366,0.5235995469880487,common_turn,Qwen3-VL-30B,Open-source general
+qwen/qwen3.7-plus,214,1722,0.421643135372657,0.5192167652969046,common_turn,Qwen 3.7 Plus,Open-source general
+qwen/qwen3.7-plus,280,2377,0.42176517597409025,0.5173707141734066,available_data,Qwen 3.7 Plus,Open-source general
