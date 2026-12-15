@@ -101,6 +101,7 @@
     "publication/data/r4/turn_criterion_results.csv",
     "publication/data/r4/turn_level_scores.csv",
     "publication/dataset_role_mapping.py",
+    "publication/figures/main_fig1/fig1_manuscript.png",
     "publication/figures/main_fig2/fig2_assembled.svg",
     "publication/figures/main_fig3/Figure4_R4_main_v9.svg",
     "publication/figures/main_fig4/fig3_assembled.svg",
@@ -117,5 +118,6 @@
     "scripts/publication/check_release.py",
     "scripts/publication/export_r3.py"
   ],
-  "clinical_validation_included": false
+  "clinical_validation_included": false,
+  "manuscript_fig1_overview_included": true
 }

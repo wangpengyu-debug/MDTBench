@@ -1,7 +1,8 @@
 # Manuscript release audit
 
 Scope: the supplied `MDTBench_all.pdf` and frozen local results. No model or
-LLM evaluator was rerun. Clinical validation is explicitly excluded.
+LLM evaluator was rerun. Clinical-validation source data and code are excluded;
+the manuscript Fig. 1 overview is included as a README display image only.
 
 ## Verified scope and aggregation
 
@@ -53,9 +54,10 @@ These are reported, not silently corrected in source scores:
 6. Dataset counting confirms **5,275 transcripts**, **92,489 discussion turns**
    and **245 mapped specialist roles**. The local released `extracted_images`
    tree contains **19,004 image files**, all under those 5,275 case folders,
-   whereas the PDF says 13,572 images. The latter cannot be reproduced by a
-   plain count of released image files. Any narrower image definition needs
-   explicit documentation; this audit does not discard files to match it.
+   whereas Fig. 1 explicitly labels 13,572 as canonicalized imaging-modality
+   instances, not raw images. These are different units and must not be compared
+   as file counts. This release check counts files; it does not independently
+   recompute the modality-instance total.
 
 The final R3 saved correlations used in the metric figure are FActScore versus
 decision completeness -0.003309736 (95% CI -0.026991 to 0.019513) and clinical
@@ -63,12 +65,17 @@ entity recall versus completeness 0.764621680 (95% CI 0.750382 to 0.778516).
 
 ## Release exclusions
 
-Excluded: clinical ratings/validation/ICC scripts and figures, candidate error
+Excluded: clinical ratings/validation/ICC scripts and standalone figures, candidate error
 logs, provider response envelopes and private reasoning, historical Flash
 results, non-common R4 turns, old figure versions, redundant per-model metric
 directories, unused metrics/analyses, checkpoints and complete third-party
 vendor trees. Local archival files remain on disk; removing their Git tracking
 does not delete them locally.
+
+The README's `publication/figures/main_fig1/fig1_manuscript.png` is an unchanged
+300-dpi rendering of the Figure 1 image area on page 21 of `MDTBench_all.pdf`.
+It includes the manuscript's clinical-validation panels for display only,
+and retains the manuscript image count discussed above.
 
 ## Security scope
 

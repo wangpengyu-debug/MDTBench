@@ -37,6 +37,7 @@ downstream/summarization/output/
 downstream/Role-specific/output/
 publication/derived/
 publication/figures/**/*.png
+!publication/figures/main_fig1/fig1_manuscript.png
 publication/figures/**/source_data/
 publication/figures/supp_fig3/SuppFig2[abc]_*.svg
 figure/clinical_validation*
