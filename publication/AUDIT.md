@@ -29,10 +29,13 @@ cropping to the 1,722 retained turn addenda.
 
 These are reported, not silently corrected in source scores:
 
-1. Membership Fig. 2d / Supplementary Table 9 reference-frequency counts use an
-   inventory of **728 cases**, whereas performance estimates use the 702-case
-   evaluation cohort. Only the 12 required aggregate support counts are retained
-   from that inventory. Do not describe those supports as derived from 702 cases.
+1. Corrected Membership Fig. 2d derives reference-frequency counts from the
+   **702-case** evaluation cohort; the obsolete 728-case support table is excluded.
+   Update Supplementary Table 9 accordingly. Fig. 2c now includes the two
+   three-member teams: stratum counts are 2, 34, 104, 220, 312 and 30 for
+   sizes 3, 4, 5, 6, 7 and >=8. The maximum within-family F1 range is **0.13**
+   across all strata and **0.04** among sizes >=4. The three-member estimate
+   has only two cases. Model rankings and all 132 role recalls are unchanged.
 2. Frozen R4 GPT-5.5 participation score is **0.853111842**, with saved 95% CI
    **0.838036897-0.866945804**, rather than the PDF's 0.852 [0.836-0.867].
 3. Frozen pooled R4 role-quality changes are **0.013954034** (second-first) and

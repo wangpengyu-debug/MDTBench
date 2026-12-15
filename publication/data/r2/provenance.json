@@ -2,8 +2,8 @@
   "evaluated_model_cases": 7660,
   "evaluation_cases": 702,
   "models": 11,
-  "reference_support_inventory_cases": 728,
-  "reference_support_note": "Published Fig. 2d/Table 9 supports use 728 references, not the 702 evaluated cases. Only the 12 published aggregate counts are released.",
+  "reference_support_inventory_cases": 702,
+  "reference_support_note": "Corrected Fig. 2d supports are recomputed from reference_membership.csv. The obsolete 728-case inventory is not distributed. All observed team sizes are plotted, including two three-member teams.",
   "model_case_counts": {
     "FreedomIntelligence/HuatuoGPT-Vision-34B": 641,
     "ZJU-AI4H/Hulu-Med-30A3": 702,

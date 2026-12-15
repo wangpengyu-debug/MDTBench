@@ -26,7 +26,7 @@ Internal task names predate the final manuscript numbering:
 
 | Manuscript figure | Task | Entry point | Generated directory |
 | --- | --- | --- | --- |
-| Fig. 2 | Membership / R2 | `figure/R2/fig2_assemble_r2rev3.py` | `publication/figures/main_fig2` |
+| Fig. 2 | Membership / R2 | `figure/R2/fig2_assemble_r2rev4.py` | `publication/figures/main_fig2` |
 | Fig. 3 | Role-specific contribution / R4 | `figure/R4/fig4_assemble_r4rev9.py` | `publication/figures/main_fig3` |
 | Fig. 4 | Documentation / R3 | `figure/R3/fig3_assemble_r3rev3.py` | `publication/figures/main_fig4` |
 | Supplementary Fig. 1 | Case example | `figure/supplementary/case_example_268857/make_case_example_268857.py` | `publication/figures/supp_fig1` |
@@ -71,10 +71,10 @@ The R4 raw-output file contains the verbatim saved `generated_contribution`
 text, not the complete provider response envelope. API request metadata,
 private reasoning, retry logs and non-manuscript analyses are excluded.
 
-The `provenance.json` files record source hashes and export scope. The scripts
-under `scripts/publication/export_*.py` document how the local archival results
-were reduced. They are maintainer tools requiring the original archive;
-**they are not required for the offline reproduction commands above**.
+The `provenance.json` files record source hashes and export scope.
+`scripts/publication/export_r3.py --verify-only` is required by the offline
+verification command; its archive-export mode is not needed for reproduction.
+Other historical archive-export tools are not distributed.
 
 ## Dataset and optional inference
 

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Revised Figure 2 with manuscript terminology and corrected Qwen3.7-Plus group.
+"""Standalone Figure 2 from the frozen 702-case membership cohort.
 
-Based on fig2_assemble_r2rev2.py. Input tables are read without modification.
-Qwen3.7-Plus is reassigned before colours and family statistics are computed.
-Outputs: figures_r2rev3/fig2_assembled.{svg,pdf,png}.
+Reference supports are derived from the released reference lists. All observed
+team sizes are included; recall uses each model's available cases.
+Outputs: publication/figures/main_fig2/fig2_assembled.{svg,pdf,png}.
 """
 
 from __future__ import annotations
 
 import json
+from collections import Counter
 from pathlib import Path
 
 import matplotlib as mpl
@@ -24,6 +25,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 TABLES = SCRIPT_DIR.parents[1] / "publication/data/r2"
 OUT = SCRIPT_DIR.parents[1] / "publication/figures/main_fig2"
 OUT.mkdir(parents=True, exist_ok=True)
+SOURCE = OUT / "source_data"
+BINS = ["3", "4", "5", "6", "7", ">=8"]
 
 # ------------------------------------------------------------ geometry ----
 FIG_W = 6.69          # inches = 169.9 mm = A4 text width of the manuscript
@@ -134,16 +137,65 @@ def strip_title(ax, text):
 
 
 # ----------------------------------------------------------------- data ----
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
 def load():
     mm = pd.read_csv(TABLES / "model_metrics.csv")
     pc = pd.read_csv(TABLES / "per_case_metrics.csv")
-    rl = pd.read_csv(TABLES / "role_level_metrics.csv")
-    ri = pd.read_csv(TABLES / "specialty_support.csv")
-    order = pd.read_csv(TABLES / "model_order_used.csv").sort_values("plot_order")
-    # Apply the manuscript grouping to both model and case-level inputs.
+    refs = pd.read_csv(TABLES / "reference_membership.csv")
+    historical = pd.read_csv(TABLES / "role_level_metrics.csv")
+    order = pd.read_csv(TABLES / "model_order_used.csv").sort_values("plot_order").model_name.tolist()
+    require(len(refs) == refs.case_id.nunique() == 702, "Expected 702 unique reference cases")
+    require(not pc.duplicated(["case_id", "model_name"]).any(), "Duplicate model-case scores")
+    reference_sets = dict(zip(refs.case_id, refs.reference_roles_canonical.map(lambda x: set(json.loads(x)))))
+    require(set(pc.case_id) == set(reference_sets), "Reference/evaluated cohort mismatch")
     for frame in (mm, pc):
-        frame.loc[frame["model_name"] == "qwen/qwen3.7-plus", "model_family"] = "Closed-source general"
-    return mm, pc, rl, ri, list(order["model_name"])
+        frame.loc[frame.model_name.eq("qwen/qwen3.7-plus"), "model_family"] = "Closed-source general"
+    pred_sets = pc.predicted_roles_canonical.map(lambda x: set(json.loads(x)))
+    ref_sets = pc.reference_roles_canonical.map(lambda x: set(json.loads(x)))
+    require(all(r == reference_sets[c] for c, r in zip(pc.case_id, ref_sets)), "Reference content drift")
+    for col, values in {
+        "tp": [len(p & r) for p, r in zip(pred_sets, ref_sets)],
+        "fp": [len(p - r) for p, r in zip(pred_sets, ref_sets)],
+        "fn": [len(r - p) for p, r in zip(pred_sets, ref_sets)],
+    }.items():
+        require(np.array_equal(pc[col], values), f"Saved {col} inconsistent with role lists")
+    counts = Counter(role for roles in reference_sets.values() for role in roles)
+    roles = sorted(counts, key=lambda r: (-counts[r], r))[:12]
+    require(set(roles) == set(historical.canonical_role), "Top-12 roles changed; review layout")
+    support = pd.DataFrame({"canonical_role": roles, "support": [counts[r] for r in roles],
+                            "reference_inventory_cases": 702})
+    records = []
+    for model in order:
+        idx = pc.index[pc.model_name.eq(model)]
+        for role in roles:
+            ref = ref_sets.loc[idx].map(lambda x: role in x)
+            pred = pred_sets.loc[idx].map(lambda x: role in x)
+            n = int(ref.sum())
+            tp = int((ref & pred).sum())
+            records.append({"model_name": model, "canonical_role": role, "support": n,
+                            "tp": tp, "fn": n - tp, "recall": tp / n if n else np.nan})
+    recall = pd.DataFrame(records)
+    comparison = recall.merge(historical, on=["model_name", "canonical_role"], suffixes=("_new", "_old"), validate="one_to_one")
+    for col in ("support", "tp", "fn", "recall"):
+        require(np.allclose(comparison[col + "_new"], comparison[col + "_old"], atol=1e-12), f"Unexpected historical recall discrepancy: {col}")
+    SOURCE.mkdir(parents=True, exist_ok=True)
+    support.to_csv(SOURCE / "specialty_support_702.csv", index=False)
+    recall.to_csv(SOURCE / "role_recall_available_cases.csv", index=False)
+    # Use the same reference denominator for the dashed team-size indicator.
+    reference_mean = np.mean([len(v) for v in reference_sets.values()])
+    mm["mean_reference_team_size"] = reference_mean
+    audit = {"reference_cases": 702, "available_model_cases": len(pc),
+             "model_case_counts": pc.groupby("model_name").size().to_dict(),
+             "reference_mean_team_size": reference_mean,
+             "recall_cells_reconciled_unchanged": len(recall),
+             "model_f1_unchanged": True,
+             "scope": "No changes to raw outputs, canonicalization, model F1 or recall. Reference support and team-size displays corrected."}
+    (SOURCE / "QC.json").write_text(json.dumps(audit, indent=2) + "\n")
+    return mm, pc, recall, support, order
 
 
 def role_support(ri: pd.DataFrame) -> dict[str, int]:
@@ -329,59 +381,60 @@ def draw_pr(ax, mm, order):
 # ----------------------------------------------- panel: team-size facets ----
 def draw_teamsize(ax_l, ax_r, pc):
     data = pc.copy()
-    data["bin"] = np.where(data["reference_team_size"] >= 8, ">=8",
-                           data["reference_team_size"].astype(int).astype(str))
-    bins = ["4", "5", "6", "7", ">=8"]
-    data = data[data["bin"].isin(bins)]
-    n_by_bin = (data[data["model_name"] == data["model_name"].iloc[0]]
-                .groupby("bin").size().reindex(bins))
-
-    x = np.arange(len(bins))
-    specs = [("f1", "Case-wise specialist F1", ax_l, "Specialist F1"),
-             ("fn", "Mean omitted reference\nspecialties per case", ax_r,
-              "Omissions")]
-    for col, ylabel, ax, strip in specs:
+    data["bin"] = np.where(data.reference_team_size.ge(8), ">=8", data.reference_team_size.astype(int).astype(str))
+    require(set(data.bin) <= set(BINS), "An observed team size is missing from the plot")
+    unique = data[["case_id", "bin"]].drop_duplicates()
+    require(len(unique) == 702, "Reference team size is not unique per case")
+    supports = unique.groupby("bin").size().reindex(BINS)
+    supports.rename("n_reference_cases").to_csv(SOURCE / "team_size_support_702.csv")
+    x = np.arange(len(BINS))
+    summaries = []
+    for col, ylabel, ax, title in (
+        ("f1", "Mean case-wise specialist F1", ax_l, "Specialist F1"),
+        ("fn", "Mean omitted reference\nspecialties per case", ax_r, "Omissions"),
+    ):
         for family in FAMILY_ORDER:
-            sub = data[data["model_family"] == family]
-            if sub.empty:
-                continue
-            colour = FAMILY_COLORS[family]
-            means, los, his = [], [], []
-            for b in bins:
-                cell = sub[sub["bin"] == b]
-                means.append(cell[col].mean())
+            means, lows, highs = [], [], []
+            for b in BINS:
+                cell = data[data.model_family.eq(family) & data.bin.eq(b)]
+                require(len(cell) > 0, f"Empty family/team-size cell: {family}/{b}")
                 lo, hi = cluster_bootstrap(cell, col)
-                los.append(lo)
-                his.append(hi)
-            ax.fill_between(x, los, his, color=colour, alpha=0.16, linewidth=0, zorder=2)
-            ax.plot(x, means, color=colour, linewidth=1.15, marker="o",
-                    markersize=3.4, markerfacecolor="white",
-                    markeredgecolor=colour, markeredgewidth=0.85, zorder=3)
-        ax.set_xticks(x, [b.replace(">=", "≥") for b in bins])
-        ax.set_xlim(-0.22, len(bins) - 0.78)
+                mean = cell[col].mean()
+                means.append(mean); lows.append(lo); highs.append(hi)
+                summaries.append({"model_family": family, "team_size": b, "metric": col,
+                                  "mean": mean, "ci95_low": lo, "ci95_high": hi,
+                                  "n_cases": cell.case_id.nunique(), "n_model_cases": len(cell)})
+            color = FAMILY_COLORS[family]
+            ax.fill_between(x, lows, highs, color=color, alpha=.16, linewidth=0)
+            ax.plot(x, means, color=color, linewidth=1.15, marker="o", markersize=3.4,
+                    markerfacecolor="white", markeredgewidth=.85)
+        ax.set_xticks(x, ["3*", "4", "5", "6", "7", "≥8"])
+        ax.set_xlim(-.22, len(BINS) - .78)
         ax.set_xlabel("Reference MDT team size")
         ax.set_ylabel(ylabel)
         clean(ax, ygrid=True)
-        strip_title(ax, strip)
-
-    ax_l.set_ylim(0.50, 0.80)
-    ax_l.set_yticks([0.5, 0.6, 0.7, 0.8])
-    ax_r.set_ylim(0.8, 5.0)
-    ax_r.set_yticks([1, 2, 3, 4, 5])
-
-    for xi, b in zip(x, bins):
-        ax_l.text(xi, 0.505, f"n={int(n_by_bin[b])}", ha="center", va="bottom",
-                  fontsize=FONT["small"], color="#8A8A8A")
-
-    spread = (data.groupby(["model_family", "bin"])["f1"].mean()
-                  .unstack()[bins].agg(lambda r: r.max() - r.min(), axis=1).max())
-    ax_l.text(2.0, 0.789, f"group means vary by ≤{spread:.02f} across team sizes",
-              ha="center", va="top", fontsize=FONT["note"], color="#8A8A8A")
-    ax_r.annotate("omissions more than double\nfrom 4- to ≥8-member teams",
-                  xy=(3.92, 4.05), xytext=(0.30, 4.55), fontsize=FONT["note"],
-                  color="#8A8A8A", ha="left", va="top", linespacing=1.2,
-                  arrowprops={"arrowstyle": "->", "color": "#B0B0B0",
-                              "linewidth": 0.5, "shrinkB": 4})
+        strip_title(ax, title)
+    stats = pd.DataFrame(summaries)
+    stats.to_csv(SOURCE / "family_team_size_means_ci.csv", index=False)
+    ax_l.set_ylim(.50, .90)
+    ax_l.set_yticks([.5, .6, .7, .8, .9])
+    ax_r.set_ylim(0, 5)
+    ax_r.set_yticks([0, 1, 2, 3, 4, 5])
+    for i, b in enumerate(BINS):
+        ax_l.text(i, .506, f"n={supports[b]}", ha="center", va="bottom", fontsize=6.3, color="#777777")
+    spread = stats[stats.metric.eq("f1")].groupby("model_family")["mean"].agg(lambda s: s.max() - s.min()).max()
+    ax_l.text(2.5, .887, f"Maximum within-family F1 range: {spread:.2f}",
+              ha="center", va="top", fontsize=6.3, color="#777777")
+    ax_r.text(2.5, 4.75, "*Three-member teams: only 2 cases", ha="center", va="top",
+              fontsize=6.3, color="#777777")
+    f1 = stats[stats.metric.eq("f1")].pivot(index="model_family", columns="team_size", values="mean")
+    omissions = stats[stats.metric.eq("fn")].pivot(index="model_family", columns="team_size", values="mean")
+    changes = pd.DataFrame({"f1_range_all_sizes": f1.max(axis=1) - f1.min(axis=1),
+                            "f1_range_4plus": f1.drop(columns="3").max(axis=1) - f1.drop(columns="3").min(axis=1),
+                            "omissions_8plus_over_4": omissions[">=8"] / omissions["4"]})
+    changes.to_csv(SOURCE / "manuscript_family_statistics.csv")
+    print("Reference cases by team size:", supports.to_dict())
+    print(changes.to_string())
 
 
 # -------------------------------------------------- panel: role heatmap ----

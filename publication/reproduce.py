@@ -20,7 +20,7 @@ from publication.membership_matching import (
 
 KEY = ["candidate_model", "case_id", "conversation_id", "target_turn_id"]
 FIGURES = [
-    "figure/R2/fig2_assemble_r2rev3.py",
+    "figure/R2/fig2_assemble_r2rev4.py",
     "figure/R3/fig3_assemble_r3rev3.py",
     "figure/R4/fig4_assemble_r4rev9.py",
     "figure/supplementary/case_example_268857/make_case_example_268857.py",
