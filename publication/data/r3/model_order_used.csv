@@ -1,0 +1,12 @@
+plot_order,model,display_name,model_family
+1,claude-opus-4-8,Claude Opus 4.8,Closed-source general
+2,claude-sonnet-4-6,Claude Sonnet 4.6,Closed-source general
+3,gpt-5.5,GPT-5.5,Closed-source general
+4,gemini-3.5-flash,Gemini 3.5 Flash,Closed-source general
+5,qwen/qwen3.7-plus,Qwen 3.7 Plus,Open-source general
+6,qwen/qwen3-vl-235b-a22b-instruct,Qwen3-VL-235B,Open-source general
+7,qwen/qwen3-vl-30b-a3b-instruct,Qwen3-VL-30B,Open-source general
+8,ZJU-AI4H/Hulu-Med-30A3,Hulu-Med-30A3,Medical LVLM
+9,lingshu-medical-mllm/Lingshu-32B,Lingshu-32B,Medical LVLM
+10,meta-llama/llama-4-maverick,Llama 4 Maverick,Open-source general
+11,FreedomIntelligence/HuatuoGPT-Vision-34B,HuatuoGPT-34B,Medical LVLM

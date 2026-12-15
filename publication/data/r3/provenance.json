@@ -1,0 +1,350 @@
+{
+  "scope": "R3 final 702-case, 11-model manuscript results only; no clinical validation",
+  "checks": {
+    "rubrics": 702,
+    "evaluated_case_models": 7614,
+    "evaluated_sections": 15228,
+    "evaluated_case_models_by_model": {
+      "FreedomIntelligence/HuatuoGPT-Vision-34B": 693,
+      "ZJU-AI4H/Hulu-Med-30A3": 697,
+      "claude-opus-4-8": 701,
+      "claude-sonnet-4-6": 696,
+      "gemini-3.5-flash": 694,
+      "gpt-5.5": 689,
+      "lingshu-medical-mllm/Lingshu-32B": 689,
+      "meta-llama/llama-4-maverick": 676,
+      "qwen/qwen3-vl-235b-a22b-instruct": 696,
+      "qwen/qwen3-vl-30b-a3b-instruct": 698,
+      "qwen/qwen3.7-plus": 685
+    },
+    "verified": "All primary scores, dimensions, model means, categories, error burdens and complementary document scores match; saved CIs copied, not re-estimated.",
+    "raw_sections": 15404,
+    "evaluated_sections_without_raw_field": 40,
+    "evaluated_sections_without_raw_field_by_model": {
+      "FreedomIntelligence/HuatuoGPT-Vision-34B": 35,
+      "gemini-3.5-flash": 1,
+      "meta-llama/llama-4-maverick": 2,
+      "qwen/qwen3-vl-30b-a3b-instruct": 1,
+      "qwen/qwen3.7-plus": 1
+    }
+  },
+  "inputs": {
+    "downstream/summarization/output/cohort_702.json": {
+      "rows": 702,
+      "bytes": 22226,
+      "sha256": "7d1efd10825d1824894644135953a185b0e7e64a565b9cd6a57f4f10d019baf3"
+    },
+    "figure/R3/tables/r3_model_summary.csv": {
+      "rows": 297,
+      "bytes": 47315,
+      "sha256": "ff48b11436f6d643504d0033134a514a8b88bded66f0d3d3fe9e10e6fe7fb6e5"
+    },
+    "figure/R3/tables/model_order_used.csv": {
+      "rows": 11,
+      "bytes": 697,
+      "sha256": "8bd62a893f4ea3d0cfde2e3a1aa33252eebdbfcc3c109fab47df84a75b22a22c"
+    },
+    "figure/R3/tables/r3_sample_metrics.csv": {
+      "rows": 15444,
+      "bytes": 6807787,
+      "sha256": "2ec64d3178892d7527cb98a75a0619f0bd01e01cd0ba4463598bb52bce741132"
+    },
+    "figure/R3/tables/r3_category_summary.csv": {
+      "rows": 88,
+      "bytes": 16100,
+      "sha256": "a5a11a34e1572b495ef2c8258042033e7038ade9b129c14555444632d844cb9c"
+    },
+    "figure/R3/tables/r3_error_profile.csv": {
+      "rows": 88,
+      "bytes": 13055,
+      "sha256": "5a5ca2ff343ca044f3514921f347ecefb0d52f7ee024060805bd4d294fa4b7ef"
+    },
+    "figure/R3/tables/r3_case_model_scores.csv": {
+      "rows": 7722,
+      "bytes": 3530058,
+      "sha256": "e90402b47273decafdf0c671cf2d7577011d4c37b63833030724764f8ffb7302"
+    },
+    "figure/R3/tables/r3_metric_correlations.csv": {
+      "rows": 10,
+      "bytes": 1695,
+      "sha256": "eb26aa6118b2fd54df8e279f4d45e88c6bd78a9fefc9b9be9eb5ea9cf4ebf015"
+    },
+    "downstream/summarization/output/metrics/results/R3_mdt_documentation_evaluator/rubrics/case_rubrics.jsonl": {
+      "rows": 702,
+      "bytes": 12395074,
+      "sha256": "860da2bd0a6f43b71bfec545f6ce8041ab8e89c5581eb3c1d06aa4e0ae5e6037"
+    },
+    "figure/R3/tables/r3_criterion_level.csv": {
+      "rows": 178292,
+      "bytes": 95637756,
+      "sha256": "f85e92d81417a059212d44528a175d8a65db9d2eb47cbf45af9631d30db7308b"
+    },
+    "downstream/summarization/output/metrics/results/R3_mdt_documentation_evaluator/evaluations/r3_rubric_evaluations.jsonl": {
+      "rows": 7614,
+      "bytes": 170423667,
+      "sha256": "140810150f8f3baed771f4dc4ed485b8022e9ec85dc78b1e41c81df846abaf4e"
+    },
+    "downstream/summarization/output/outputs/claude-opus-4-8/mdt_summarization_raw_outputs.jsonl": {
+      "rows": 702,
+      "bytes": 2665024,
+      "sha256": "6ad088f00f6cf95274b4546c2d1404da6918366af7427582eb639f84f0d4808c"
+    },
+    "downstream/summarization/output/outputs/claude-sonnet-4-6/mdt_summarization_raw_outputs.jsonl": {
+      "rows": 702,
+      "bytes": 2722877,
+      "sha256": "0bf30efa55e769cc1feafa5db01d9f4883b27ddcb94e97d97a76347ef72da140"
+    },
+    "downstream/summarization/output/outputs/gemini-3.5-flash/mdt_summarization_raw_outputs_rerun.jsonl": {
+      "rows": 702,
+      "bytes": 1581143,
+      "sha256": "90f9852de432f3888dfbfb30e2aab34248ee8b648ce7b9f680f9bd74b77e531d"
+    },
+    "downstream/summarization/output/outputs/gpt55/mdt_summarization_raw_outputs.jsonl": {
+      "rows": 702,
+      "bytes": 1716802,
+      "sha256": "db2c312f6629f02beab5f99297993a9579adfda95c72d4434a3541ca0e051b04"
+    },
+    "downstream/summarization/output/outputs/huatuogpt_vision_34b/mdt_summarization_raw_outputs.jsonl": {
+      "rows": 702,
+      "bytes": 1292525,
+      "sha256": "9a470a744b22d8a088063620fa26506bfa4820770ad74606911a91def8062702"
+    },
+    "downstream/summarization/output/outputs/hulu_med_30a3/mdt_summarization_raw_outputs.jsonl": {
+      "rows": 702,
+      "bytes": 1271674,
+      "sha256": "fcb485396e06d66b81eb1e262f9c5d0ff07b40bbe75417e8545393e88aebd957"
+    },
+    "downstream/summarization/output/outputs/lingshu_32b/mdt_summarization_raw_outputs.jsonl": {
+      "rows": 702,
+      "bytes": 1242419,
+      "sha256": "e266a93a9eb7a7101ee59afe1f0b777a1debf6dd280903127f330090aff8634f"
+    },
+    "downstream/summarization/output/outputs/llama4_maverick/mdt_summarization_raw_outputs.jsonl": {
+      "rows": 702,
+      "bytes": 973518,
+      "sha256": "e34b7ca215d6a175f08d4a852e45e8d601712020c361d7045a76c61957510e2f"
+    },
+    "downstream/summarization/output/outputs/qwen37plus/mdt_summarization_raw_outputs.jsonl": {
+      "rows": 702,
+      "bytes": 1531750,
+      "sha256": "20b6f87f59d2eee6b40e75ea7fb4bb873c7444ad928a930aa153c33ef6c57c93"
+    },
+    "downstream/summarization/output/outputs/qwen3_vl_235b_a22b_instruct/mdt_summarization_raw_outputs.jsonl": {
+      "rows": 702,
+      "bytes": 1361656,
+      "sha256": "1a6116af7feb3d365e0124b717a2380175c947c74b18c278931fa6272ddc7da9"
+    },
+    "downstream/summarization/output/outputs/qwen3_vl_30b_a3b_instruct/mdt_summarization_raw_outputs.jsonl": {
+      "rows": 702,
+      "bytes": 1652743,
+      "sha256": "8cf3f309aa7d7c317c8339adbf4246decff1ef0bbf6a3fe502d3ebcd237f549d"
+    },
+    "downstream/summarization/output/metrics/results/nlg/nlg_eval_all_models_per_sample.csv": {
+      "rows": 23166,
+      "bytes": 7351781,
+      "sha256": "1dda3f3627cd319c48fc2916a0abb238eaf08951cea1d3219cd6b7b39368c76b"
+    },
+    "downstream/summarization/output/metrics/results/unieval/unieval_all_models_per_sample.csv": {
+      "rows": 15444,
+      "bytes": 4681060,
+      "sha256": "04eb9a7d99926b2cce5a052c5c7961f8dd566a30c636303cfcfc4393990703f0"
+    },
+    "downstream/summarization/output/metrics/results/hierarchical_factscore/hierarchical_factscore_field_results.csv": {
+      "rows": 15404,
+      "bytes": 11043506,
+      "sha256": "e913ba9e6acbc5632323a9ca657a3b44915792df4f5932b8502e4f45821a0537"
+    },
+    "downstream/summarization/output/metrics/results/scispacy_entity_f1/scispacy_entity_f1_all_models_per_sample.csv": {
+      "rows": 15444,
+      "bytes": 113133850,
+      "sha256": "e49ea9856827d9bc2de363eafba28c1e7af8398b19fbec52eb74d14d7b462cce"
+    }
+  },
+  "outputs": {
+    "r3_model_summary.csv": {
+      "rows": 55,
+      "columns": [
+        "model",
+        "metric",
+        "mean",
+        "ci_low",
+        "ci_high"
+      ],
+      "bytes": 5468,
+      "sha256": "8ec0d977190468047aca34467820fc95686aea8b15c1745ccbfec01e58623c3e"
+    },
+    "model_order_used.csv": {
+      "rows": 11,
+      "columns": [
+        "plot_order",
+        "model",
+        "display_name",
+        "model_family"
+      ],
+      "bytes": 697,
+      "sha256": "8bd62a893f4ea3d0cfde2e3a1aa33252eebdbfcc3c109fab47df84a75b22a22c"
+    },
+    "r3_sample_metrics.csv": {
+      "rows": 15444,
+      "columns": [
+        "case_id",
+        "model",
+        "section",
+        "decision_completeness",
+        "source_fidelity",
+        "clinical_actionability",
+        "uncertainty_and_contingency_preservation",
+        "conciseness_and_structure"
+      ],
+      "bytes": 1380763,
+      "sha256": "2cdfc1ecbddd291f04dd391ab97ff0ef9548d27272419ade6b40969d567e1e60"
+    },
+    "r3_category_summary.csv": {
+      "rows": 88,
+      "columns": [
+        "model",
+        "category",
+        "applicable_criteria",
+        "positive_weight_total",
+        "weighted_satisfaction"
+      ],
+      "bytes": 6700,
+      "sha256": "3637aaeb318b2400e8f19792d73a7e6f0a6516b8bd7a7e7eb34d448f075bcad5"
+    },
+    "r3_error_profile.csv": {
+      "rows": 88,
+      "columns": [
+        "model",
+        "error_type",
+        "weighted_error_burden_per_100"
+      ],
+      "bytes": 5481,
+      "sha256": "8414d158d88fbcff3187771d4c86e05df2cb519525f57da0516e0a4e52087761"
+    },
+    "r3_case_model_scores.csv": {
+      "rows": 7722,
+      "columns": [
+        "case_id",
+        "model",
+        "overall_rubric",
+        "decision_completeness",
+        "source_fidelity",
+        "overall_rouge1",
+        "overall_bertscore",
+        "overall_unieval",
+        "overall_concept_precision",
+        "overall_concept_recall",
+        "overall_concept_f1",
+        "overall_factscore"
+      ],
+      "bytes": 1513352,
+      "sha256": "3984bdfc32336cbde85d61c383dd38c01eb561b7b5a8e5d7571abcca4eb797e1"
+    },
+    "r3_metric_correlations.csv": {
+      "rows": 8,
+      "columns": [
+        "metric_x",
+        "metric_y",
+        "spearman_rho",
+        "ci_low",
+        "ci_high",
+        "n",
+        "n_cases",
+        "bootstrap_method"
+      ],
+      "bytes": 1355,
+      "sha256": "f35c156a34732697b0d6c6544bfebe87755fe9f0671cc42451b7cdec70b4fa3c"
+    },
+    "r3_evaluations.jsonl": {
+      "rows": 15228,
+      "bytes": 12531226,
+      "sha256": "dc3c167fd747edad53b1d068d593e531e33d6a4ae12e9f95b2fccc45b63167bb"
+    },
+    "r3_rubrics.jsonl": {
+      "rows": 702,
+      "bytes": 4830585,
+      "sha256": "75d03de9e1a91b99af212dbb2e62764cac200aff1d0bd4bcce3027008bfab387"
+    },
+    "r3_raw_outputs.jsonl": {
+      "rows": 15404,
+      "bytes": 15755608,
+      "sha256": "ecc8753d5d0203008c11a1e2e54e1fab558158ad14283556152e31eafb713584"
+    },
+    "r3_complementary_section_metrics.csv": {
+      "rows": 15444,
+      "columns": [
+        "case_id",
+        "model",
+        "section",
+        "rouge1_f1",
+        "bertscore_f1",
+        "unieval_overall",
+        "concept_precision",
+        "concept_recall",
+        "concept_f1",
+        "n_candidate_concepts",
+        "n_reference_concepts",
+        "n_matched_concepts",
+        "factscore_strict",
+        "n_supported_facts",
+        "n_atomic_facts"
+      ],
+      "bytes": 3042301,
+      "sha256": "9967e06dcc0ab725eb5173c2ffdea50a3482e0c0b3e6d9aac04165d6dded1dc6"
+    },
+    "r3_complementary_document_metrics.csv": {
+      "rows": 7722,
+      "columns": [
+        "case_id",
+        "model",
+        "overall_rouge1",
+        "overall_bertscore",
+        "overall_unieval",
+        "overall_concept_precision",
+        "overall_concept_recall",
+        "overall_concept_f1",
+        "overall_factscore",
+        "n_candidate_concepts",
+        "n_reference_concepts",
+        "n_matched_concepts",
+        "n_supported_facts_combined",
+        "n_atomic_facts_combined",
+        "unieval_sections_available",
+        "factscore_sections_available",
+        "entity_sections_available"
+      ],
+      "bytes": 1466123,
+      "sha256": "322832422c726fcad40341c95da63fa16186041ac2cde52fe153eb5dbdf59979"
+    },
+    "r3_metric_counts.csv": {
+      "rows": 264,
+      "columns": [
+        "model",
+        "section",
+        "metric",
+        "n"
+      ],
+      "bytes": 15493,
+      "sha256": "d5f4de28989006e6de3448de4e423feac5a8b73f9a82636591148fa1a1872f10"
+    }
+  },
+  "exporter_sha256": "e18b82f1222a07c9e401374a702777a13410395e0b9991f793afc57789c5b0f5",
+  "definitions": {
+    "missing": "Empty CSV cell means missing; no missing evaluation was invented. Native cohort tables retain unevaluated rows.",
+    "rubric": "clip((sum positive weights satisfied - sum absolute negative weights violated) / sum positive weights, 0, 1); pool sections before clipping",
+    "dimensions": "Saved per-section evaluator dimensions; document dimensions average available sections.",
+    "entity": "Exact JSON entity identity used by final analysis; document counts materialize both-section unions. Precision=matched/candidate; recall=matched/reference; F1=2*matched/(candidate+reference). No entity re-extraction or normalized-set payload is needed to recompute these scores.",
+    "factscore": "Supported counts sum case-report, reference-summary-only and discussion-only support; document score pools counts and requires both sections and a positive total.",
+    "unieval": "Document arithmetic mean requires two successful sections.",
+    "nlg": "ROUGE-1 F1 and BERTScore F1 document scores come from saved combined-record evaluation, not section averages.",
+    "counts": "Per-model nonmissing counts by section and document metric; missing observations excluded, never imputed.",
+    "confidence_intervals": "Native saved intervals preserved verbatim; verifier does not re-estimate bootstrap intervals."
+  },
+  "publication_omissions": [
+    "Evaluator inputs, raw evaluator responses and duplicate embedded rubrics; prompts, source passages, paths, hashes and cache metadata inside records.",
+    "Full per-model NLG, UniEval and entity payloads; merged duplicate CSV/JSONL metric copies; FActScore atomic claim evidence.",
+    "Criterion-level and divergence-case tables, obsolete metrics, ROUGE-2/L, NLG precision/recall, UniEval subdimensions and unrelated supplementary tables."
+  ],
+  "omission_limit": "These originals may be excluded from the manuscript upload, not deleted from the research archive. This bundle recomputes saved scores, not model inference, extraction, LLM judgements, or new bootstrap intervals.",
+  "consumer_note": "Native table filenames retained. Point Figure 3 TABLES and supplementary R3_TABLES to this directory; original scripts are not modified. Supplementary script currently has an old plot/R3 path."
+}

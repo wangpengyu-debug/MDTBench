@@ -1,0 +1,14 @@
+{
+  "included_specialists": [
+    "Radiology",
+    "Internal Medicine",
+    "Pathology",
+    "Pharmacy",
+    "Infectious Diseases",
+    "Pulmonology",
+    "Nuclear Medicine",
+    "Neurology",
+    "Medical Oncology",
+    "Pediatrics"
+  ]
+}

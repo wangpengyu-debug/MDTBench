@@ -30,7 +30,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Sequence
 
-ROOT = Path("/srv2/pwan0442/mdt-genai")
+ROOT = Path(__file__).resolve().parents[3]
 ROLE_SPECIFIC_DIR = ROOT / "downstream/Role-specific"
 DEFAULT_GENERATION_ROOT = ROLE_SPECIFIC_DIR / "outputs"
 DEFAULT_DATASET_ROOT = ROOT / "MDTBench_dataset"

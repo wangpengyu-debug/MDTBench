@@ -1,0 +1,136 @@
+{
+  "attendance": [
+    "Chair",
+    "Internal Medicine",
+    "Pulmonology",
+    "Cardiology",
+    "Radiology",
+    "Nuclear Medicine",
+    "Neurology",
+    "Genetics"
+  ],
+  "case_summary": "Female in her early 40s with acute decompensated heart failure and new atrial fibrillation, later found incidentally on trauma imaging to have lung changes suggestive of sarcoidosis. Cardiac MRI showed diffuse fibrosis without clear inflammatory or ischaemic pattern, and FDG PET-CT demonstrated avid pulmonary disease with no myocardial uptake. Genetic testing ultimately identified an LMNA A/C frameshift variant consistent with inherited dilated cardiomyopathy. She developed truncal/proximal weakness with paraspinal atrophy but normal CK and unrevealing EMG/MRI brain–spine. Pulmonary function shows a restrictive defect with impaired gas transfer. She was started on guideline-directed heart failure therapy and methotrexate with folic acid; corticosteroids were added later for progressive pulmonary fibrosis. The MDT is convened to reconcile overlapping multisystem findings, confirm the working diagnoses, and align ongoing management and monitoring.",
+  "discussion": [
+    {
+      "turn_id": 1,
+      "specialty": "Chair",
+      "observation": "We have a multisystem picture involving lung, heart, and skeletal muscle, with imaging across modalities and genetic testing completed.",
+      "interpretation": "Let’s first establish the sequence of events and current status before agreeing the unifying diagnoses and the management plan.",
+      "evidence_anchor": "Acute heart failure presentation; incidental CT lung findings; PET-CT; cardiac MRI; LMNA variant"
+    },
+    {
+      "turn_id": 2,
+      "specialty": "Internal Medicine",
+      "observation": "Initial presentation included progressive dyspnoea, dry cough, chest tightness, AF on ECG, and cardiomegaly with bilateral infiltrates on CXR.",
+      "interpretation": "The acute decompensated heart failure was treated medically; autoimmune/vasculitis screens and viral testing were negative while inflammatory markers were elevated.",
+      "evidence_anchor": "CXR with infiltrates and cardiomegaly; new atrial fibrillation; ESR/CRP/ferritin elevated; HIV/hepatitis/resp viral screens negative"
+    },
+    {
+      "turn_id": 3,
+      "specialty": "Radiology",
+      "observation": "Trauma CT showed mediastinal and hilar lymphadenopathy with upper-lobe predominant nodularity and apical atelectasis; CXR demonstrated diffuse reticulonodular change and prominent hila.",
+      "interpretation": "This imaging pattern is compatible with pulmonary sarcoidosis, including lymphatic distribution and upper-lobe predominance.",
+      "evidence_anchor": "CT and CXR features in <Figure1>"
+    },
+    {
+      "turn_id": 4,
+      "specialty": "Radiology",
+      "observation": "Cardiac MRI ventricular volume studies reported moderate global biventricular systolic dysfunction with elevated native T1 indicating diffuse myocardial fibrosis.",
+      "interpretation": "No focal inflammatory, infiltrative, or ischaemic pattern was described, which argues against active myocarditis or infiltrative sarcoid on MRI.",
+      "evidence_anchor": "Cardiac MRI: moderate global dysfunction; elevated native T1; no inflammatory/infiltrative/ischaemic pattern"
+    },
+    {
+      "turn_id": 5,
+      "specialty": "Nuclear Medicine",
+      "observation": "FDG PET-CT showed marked pulmonary uptake in biapical and mid-zone nodules with bilateral hilar/mediastinal activity and no myocardial FDG uptake.",
+      "interpretation": "Findings support active pulmonary sarcoidosis and argue strongly against active cardiac sarcoidosis at the time of imaging.",
+      "evidence_anchor": "Pulmonary avidity and absent myocardial uptake in <Figure2>"
+    },
+    {
+      "turn_id": 6,
+      "specialty": "Cardiology",
+      "observation": "Echo at presentation showed global hypokinesia with severe LV systolic dysfunction (EF ~25%); troponin was mildly elevated and BNP significantly raised.",
+      "interpretation": "Given MRI showing diffuse fibrosis without inflammatory signature and later genetic confirmation, the phenotype fits LMNA-related dilated cardiomyopathy rather than cardiac sarcoidosis.",
+      "evidence_anchor": "Echo EF ~25% global hypokinesia; MRI diffuse fibrosis; biomarkers listed"
+    },
+    {
+      "turn_id": 7,
+      "specialty": "Genetics",
+      "observation": "Sequencing revealed LMNA c.669_670del p.Glu223fs, consistent with autosomal dominant LMNA-related dilated cardiomyopathy.",
+      "interpretation": "This variant explains the conduction disease/heart failure trajectory and is part of the laminopathy spectrum that can include skeletal muscle involvement.",
+      "evidence_anchor": "LMNAc.669_670DEL p(GLU223FS) confirming inherited DCM"
+    },
+    {
+      "turn_id": 8,
+      "specialty": "Neurology",
+      "observation": "Patient developed truncal, proximal and axial weakness with urinary incontinence; brain and whole-spine MRI were unrevealing except for symmetrical paraspinal muscle atrophy; EMG/nerve conduction showed no myopathy or neuropathy; CK was normal.",
+      "interpretation": "This pattern is compatible with a laminopathy-associated proximal myopathy phenotype, though without biopsy the diagnosis remains presumptive.",
+      "evidence_anchor": "Proximal weakness; paraspinal atrophy; normal CK; EMG/NCS without myopathy"
+    },
+    {
+      "turn_id": 9,
+      "specialty": "Pulmonology",
+      "observation": "PFTs showed a restrictive defect and impaired gas transfer (e.g., FEV1 1.98 L 53% predicted; FVC 51% predicted; TLCO ~67% predicted initially), with later deterioration in volumes and gas exchange metrics noted.",
+      "interpretation": "Physiology aligns with parenchymal lung involvement from sarcoidosis with evolving fibrosis; CPET showed reduced aerobic capacity and impaired gas exchange contributing to exertional symptoms.",
+      "evidence_anchor": "Restrictive PFTs with reduced TLCO; CPET showed impaired gaseous exchange"
+    },
+    {
+      "turn_id": 10,
+      "specialty": "Chair",
+      "observation": "Therapeutically, heart failure medications and anticoagulation were commenced; methotrexate plus folic acid was used initially for pulmonary sarcoid, with steroids added later when fibrosis progressed.",
+      "interpretation": "Before we lock in the plan, can we confirm there was no tissue diagnosis and whether that impacts our confidence in pulmonary sarcoid?",
+      "evidence_anchor": "Methotrexate started; corticosteroids initiated at 24 months for progression"
+    },
+    {
+      "turn_id": 11,
+      "specialty": "Pulmonology",
+      "observation": "No lung biopsy was performed.",
+      "interpretation": "Diagnosis relies on the concordant radiology and strong FDG PET-CT pattern plus clinical course and treatment response, which is acceptable when histology is not feasible.",
+      "evidence_anchor": "Histology not obtained; PET-CT and CT consistent with sarcoidosis"
+    },
+    {
+      "turn_id": 12,
+      "specialty": "Nuclear Medicine",
+      "observation": "The absent myocardial uptake alongside vivid pulmonary and nodal avidity is a typical dissociation when cardiac involvement is not active.",
+      "interpretation": "From a molecular imaging standpoint, this supports extracardiac sarcoidosis without evidence of active myocardial inflammation at scan time.",
+      "evidence_anchor": "Absent myocardial FDG activity in <Figure2>"
+    },
+    {
+      "turn_id": 13,
+      "specialty": "Cardiology",
+      "observation": "Subsequent ejection fraction improved to 55–60% on follow-up.",
+      "interpretation": "Recovery with guideline-directed therapy is compatible with genetically mediated DCM stabilising; this would be atypical for untreated active cardiac sarcoid.",
+      "evidence_anchor": "Follow-up echo EF 55–60%"
+    },
+    {
+      "turn_id": 14,
+      "specialty": "Radiology",
+      "observation": "Serial imaging described radiological progression of pulmonary fibrosis prompting corticosteroid initiation.",
+      "interpretation": "This evolution fits chronic pulmonary sarcoidosis with fibrotic change rather than an acute inflammatory pneumonitis.",
+      "evidence_anchor": "Worsening dyspnoea and radiological progression preceding steroids"
+    },
+    {
+      "turn_id": 15,
+      "specialty": "Neurology",
+      "observation": "Given normal CK and EMG despite clinical weakness, objective monitoring has relied on exam and function.",
+      "interpretation": "If weakness progresses, we can revisit muscle biopsy, but it was not reported in the case study.",
+      "evidence_anchor": "EMG/NCS non-diagnostic; biopsy not reported in the case study"
+    },
+    {
+      "turn_id": 16,
+      "specialty": "Internal Medicine",
+      "observation": "Current functional status: mMRC 2–3 with 80 m maximal walk before rest; she remains in full-time employment.",
+      "interpretation": "This reflects pulmonary limitation with stable cardiac status; continued multidisciplinary follow-up is appropriate.",
+      "evidence_anchor": "mMRC 2–3; 80 m tolerance; ongoing shared care"
+    },
+    {
+      "turn_id": 17,
+      "specialty": "Chair",
+      "observation": "Steroid risks include potential worsening of skeletal and cardiac myopathy, which the team weighed before initiation.",
+      "interpretation": "Given fibrotic progression on imaging and symptoms, the risk–benefit favored adding corticosteroids alongside methotrexate, with close monitoring.",
+      "evidence_anchor": "Therapeutic caution noted; steroids added after progression"
+    }
+  ],
+  "decisions_and_plan": "We agree the most coherent working diagnoses are: (1) pulmonary sarcoidosis based on CT and FDG PET-CT findings with evolving fibrosis and supportive physiology, and (2) LMNA-related dilated cardiomyopathy with improvement on medical therapy and no evidence of active cardiac sarcoidosis by PET-CT/MRI; there is likely laminopathy-associated proximal myopathy clinically, though without biopsy confirmation. We will continue guideline-directed heart failure therapy and anticoagulation, maintain methotrexate with folic acid, and continue corticosteroids initiated for fibrotic progression while monitoring for myopathy and cardiac effects. No lung biopsy is planned given concordant non-invasive evidence and treatment response. Follow-up will include serial PFTs/functional assessment, cardiac imaging as clinically indicated, and neuromuscular evaluation for progression; any additional testing or interventions beyond this are not reported in the case study.",
+  "final_conclusion": "Consensus: coexistence of pulmonary sarcoidosis and LMNA-related dilated cardiomyopathy with probable laminopathy-associated proximal myopathy. Key evidence: (a) CT/CXR and FDG PET-CT demonstrating avid pulmonary nodules with bilateral hilar/mediastinal activity and no myocardial uptake (<Figure1>, <Figure2>), (b) cardiac MRI showing diffuse fibrosis without inflammatory/infiltrative pattern and initial echo EF ~25% improving to 55–60% on therapy, (c) LMNA c.669_670del p.Glu223fs confirming an inherited DCM mechanism, and (d) restrictive PFTs with impaired gas transfer and clinical myopathy with paraspinal atrophy but non-diagnostic EMG and normal CK. Management delivered: heart failure regimen and anticoagulation; methotrexate with folic acid for sarcoidosis; corticosteroids added after radiographic/clinical pulmonary progression. Outcome to date: cardiac function stabilised with improved EF; pulmonary limitation persists (mMRC 2–3, ~80 m tolerance) with ongoing employment and multidisciplinary follow-up."
+}

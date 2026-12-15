@@ -1,0 +1,12 @@
+analysis_set,model,mean_reference_content_score
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,0.33260638574227425
+common_turn,ZJU-AI4H/Hulu-Med-30A3,0.4299550172372472
+common_turn,claude-opus-4-8,0.6444046194481735
+common_turn,claude-sonnet-4-6,0.5688331171345109
+common_turn,gemini-3.5-flash,0.5606544958461335
+common_turn,gpt-5.5,0.6335562988437553
+common_turn,lingshu-medical-mllm/Lingshu-32B,0.389365971813707
+common_turn,meta-llama/llama-4-maverick,0.434657844413942
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,0.5189150296728693
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,0.5235995469880487
+common_turn,qwen/qwen3.7-plus,0.5192167652969046

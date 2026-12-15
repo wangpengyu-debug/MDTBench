@@ -36,7 +36,7 @@ except ImportError as exc:  # pragma: no cover
 else:
     OPENAI_IMPORT_ERROR = None
 
-PROJECT_ROOT = Path("/srv2/pwan0442/mdt-genai")
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 EVALUATOR_SCRIPT = PROJECT_ROOT / "downstream/summarization/metrics/run_r3_mdt_documentation_evaluator.py"
 DEFAULT_OUTPUTS_ROOT = PROJECT_ROOT / "downstream/summarization/outputs"
 DEFAULT_RESULT_ROOT = PROJECT_ROOT / "downstream/summarization/R3_mdt_documentation_evaluator_batch"

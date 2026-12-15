@@ -22,8 +22,8 @@ except ImportError:
     BackoffStrategy = None
     RetryConfig = None
 
-PROJECT_ROOT = Path('/srv2/pwan0442/mdt-genai')
-CLASSIFICATION_DIR = PROJECT_ROOT / 'downstream' / 'Classification'
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+CLASSIFICATION_DIR = PROJECT_ROOT / 'downstream' / 'assembly'
 DATASET_ROOT = PROJECT_ROOT / 'MDTBench_dataset'
 
 MODEL_NAME = 'qwen/qwen3-vl-30b-a3b-instruct'
@@ -43,7 +43,7 @@ RETRY_BASE_SECONDS = 2.0
 MAX_OUTPUT_TOKENS = 1200
 OVERWRITE = False
 DRY_RUN = False
-API_KEY = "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"
+API_KEY = os.getenv("OPENROUTER_API_KEY", "")
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s | %(levelname)s | %(message)s',

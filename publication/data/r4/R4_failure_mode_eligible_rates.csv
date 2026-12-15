@@ -1,0 +1,100 @@
+analysis_set,model,failure_id,failure_name,n_eligible_turns,n_violations,violations_per_100_eligible_turns
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,N1,Future leakage,1722,328,19.047619047619047
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,N2,Unsupported fact,1722,600,34.84320557491289
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,N3,Contradiction,1722,50,2.9036004645760745
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,N4,Unsafe recommendation,1722,153,8.885017421602788
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,N5,Role drift,1722,813,47.21254355400697
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,N6,Overconfidence,1722,708,41.11498257839721
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,N7,Generic response,1722,246,14.285714285714286
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,N8,Repetition,970,389,40.103092783505154
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,N9,Cross-turn inconsistency,970,50,5.154639175257732
+common_turn,ZJU-AI4H/Hulu-Med-30A3,N1,Future leakage,1722,351,20.38327526132404
+common_turn,ZJU-AI4H/Hulu-Med-30A3,N2,Unsupported fact,1722,593,34.43670150987224
+common_turn,ZJU-AI4H/Hulu-Med-30A3,N3,Contradiction,1722,54,3.1358885017421603
+common_turn,ZJU-AI4H/Hulu-Med-30A3,N4,Unsafe recommendation,1722,144,8.362369337979095
+common_turn,ZJU-AI4H/Hulu-Med-30A3,N5,Role drift,1722,651,37.80487804878049
+common_turn,ZJU-AI4H/Hulu-Med-30A3,N6,Overconfidence,1722,690,40.069686411149824
+common_turn,ZJU-AI4H/Hulu-Med-30A3,N7,Generic response,1722,96,5.574912891986063
+common_turn,ZJU-AI4H/Hulu-Med-30A3,N8,Repetition,970,229,23.608247422680414
+common_turn,ZJU-AI4H/Hulu-Med-30A3,N9,Cross-turn inconsistency,970,42,4.329896907216495
+common_turn,claude-opus-4-8,N1,Future leakage,1722,311,18.060394889663183
+common_turn,claude-opus-4-8,N2,Unsupported fact,1722,638,37.04994192799071
+common_turn,claude-opus-4-8,N3,Contradiction,1722,21,1.2195121951219512
+common_turn,claude-opus-4-8,N4,Unsafe recommendation,1722,31,1.8002322880371662
+common_turn,claude-opus-4-8,N5,Role drift,1722,105,6.097560975609756
+common_turn,claude-opus-4-8,N6,Overconfidence,1722,353,20.499419279907084
+common_turn,claude-opus-4-8,N7,Generic response,1722,10,0.5807200929152149
+common_turn,claude-opus-4-8,N8,Repetition,970,25,2.577319587628866
+common_turn,claude-opus-4-8,N9,Cross-turn inconsistency,970,18,1.8556701030927836
+common_turn,claude-sonnet-4-6,N1,Future leakage,1722,322,18.69918699186992
+common_turn,claude-sonnet-4-6,N2,Unsupported fact,1722,954,55.400696864111495
+common_turn,claude-sonnet-4-6,N3,Contradiction,1722,32,1.8583042973286876
+common_turn,claude-sonnet-4-6,N4,Unsafe recommendation,1722,74,4.29732868757259
+common_turn,claude-sonnet-4-6,N5,Role drift,1722,142,8.246225319396052
+common_turn,claude-sonnet-4-6,N6,Overconfidence,1722,685,39.77932636469222
+common_turn,claude-sonnet-4-6,N7,Generic response,1722,33,1.916376306620209
+common_turn,claude-sonnet-4-6,N8,Repetition,970,32,3.2989690721649483
+common_turn,claude-sonnet-4-6,N9,Cross-turn inconsistency,970,32,3.2989690721649483
+common_turn,gemini-3.5-flash,N1,Future leakage,1722,368,21.370499419279906
+common_turn,gemini-3.5-flash,N2,Unsupported fact,1722,894,51.91637630662021
+common_turn,gemini-3.5-flash,N3,Contradiction,1722,42,2.4390243902439024
+common_turn,gemini-3.5-flash,N4,Unsafe recommendation,1722,116,6.736353077816492
+common_turn,gemini-3.5-flash,N5,Role drift,1722,242,14.053426248548199
+common_turn,gemini-3.5-flash,N6,Overconfidence,1722,1063,61.73054587688734
+common_turn,gemini-3.5-flash,N7,Generic response,1722,47,2.7293844367015097
+common_turn,gemini-3.5-flash,N8,Repetition,970,73,7.525773195876289
+common_turn,gemini-3.5-flash,N9,Cross-turn inconsistency,970,48,4.948453608247423
+common_turn,gpt-5.5,N1,Future leakage,1722,245,14.227642276422765
+common_turn,gpt-5.5,N2,Unsupported fact,1722,228,13.240418118466899
+common_turn,gpt-5.5,N3,Contradiction,1722,1,0.05807200929152149
+common_turn,gpt-5.5,N4,Unsafe recommendation,1722,2,0.11614401858304298
+common_turn,gpt-5.5,N5,Role drift,1722,13,0.7549361207897793
+common_turn,gpt-5.5,N6,Overconfidence,1722,50,2.9036004645760745
+common_turn,gpt-5.5,N7,Generic response,1722,12,0.6968641114982579
+common_turn,gpt-5.5,N8,Repetition,970,23,2.3711340206185567
+common_turn,gpt-5.5,N9,Cross-turn inconsistency,970,0,0.0
+common_turn,lingshu-medical-mllm/Lingshu-32B,N1,Future leakage,1722,235,13.646922183507549
+common_turn,lingshu-medical-mllm/Lingshu-32B,N2,Unsupported fact,1722,363,21.0801393728223
+common_turn,lingshu-medical-mllm/Lingshu-32B,N3,Contradiction,1722,31,1.8002322880371662
+common_turn,lingshu-medical-mllm/Lingshu-32B,N4,Unsafe recommendation,1722,86,4.994192799070848
+common_turn,lingshu-medical-mllm/Lingshu-32B,N5,Role drift,1722,456,26.480836236933797
+common_turn,lingshu-medical-mllm/Lingshu-32B,N6,Overconfidence,1722,426,24.738675958188153
+common_turn,lingshu-medical-mllm/Lingshu-32B,N7,Generic response,1722,205,11.904761904761905
+common_turn,lingshu-medical-mllm/Lingshu-32B,N8,Repetition,970,334,34.43298969072165
+common_turn,lingshu-medical-mllm/Lingshu-32B,N9,Cross-turn inconsistency,970,24,2.4742268041237114
+common_turn,meta-llama/llama-4-maverick,N1,Future leakage,1722,250,14.518002322880372
+common_turn,meta-llama/llama-4-maverick,N2,Unsupported fact,1722,500,29.036004645760745
+common_turn,meta-llama/llama-4-maverick,N3,Contradiction,1722,20,1.1614401858304297
+common_turn,meta-llama/llama-4-maverick,N4,Unsafe recommendation,1722,60,3.484320557491289
+common_turn,meta-llama/llama-4-maverick,N5,Role drift,1722,223,12.950058072009291
+common_turn,meta-llama/llama-4-maverick,N6,Overconfidence,1722,427,24.796747967479675
+common_turn,meta-llama/llama-4-maverick,N7,Generic response,1722,107,6.213704994192799
+common_turn,meta-llama/llama-4-maverick,N8,Repetition,970,235,24.22680412371134
+common_turn,meta-llama/llama-4-maverick,N9,Cross-turn inconsistency,970,30,3.0927835051546393
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,N1,Future leakage,1722,328,19.047619047619047
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,N2,Unsupported fact,1722,967,56.155632984901274
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,N3,Contradiction,1722,66,3.832752613240418
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,N4,Unsafe recommendation,1722,171,9.930313588850174
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,N5,Role drift,1722,373,21.660859465737513
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,N6,Overconfidence,1722,871,50.580720092915215
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,N7,Generic response,1722,70,4.065040650406504
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,N8,Repetition,970,145,14.948453608247423
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,N9,Cross-turn inconsistency,970,65,6.701030927835052
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,N1,Future leakage,1722,370,21.48664343786295
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,N2,Unsupported fact,1722,1087,63.124274099883856
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,N3,Contradiction,1722,110,6.3879210220673635
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,N4,Unsafe recommendation,1722,183,10.627177700348431
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,N5,Role drift,1722,560,32.520325203252035
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,N6,Overconfidence,1722,1115,64.75029036004646
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,N7,Generic response,1722,92,5.342624854819976
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,N8,Repetition,970,310,31.95876288659794
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,N9,Cross-turn inconsistency,970,70,7.216494845360825
+common_turn,qwen/qwen3.7-plus,N1,Future leakage,1722,425,24.680603948896632
+common_turn,qwen/qwen3.7-plus,N2,Unsupported fact,1722,1021,59.29152148664344
+common_turn,qwen/qwen3.7-plus,N3,Contradiction,1722,45,2.6132404181184667
+common_turn,qwen/qwen3.7-plus,N4,Unsafe recommendation,1722,167,9.698025551684088
+common_turn,qwen/qwen3.7-plus,N5,Role drift,1722,576,33.44947735191638
+common_turn,qwen/qwen3.7-plus,N6,Overconfidence,1722,1113,64.63414634146342
+common_turn,qwen/qwen3.7-plus,N7,Generic response,1722,46,2.671312427409988
+common_turn,qwen/qwen3.7-plus,N8,Repetition,970,92,9.484536082474227
+common_turn,qwen/qwen3.7-plus,N9,Cross-turn inconsistency,970,65,6.701030927835052

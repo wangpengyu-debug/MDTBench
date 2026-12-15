@@ -1,5 +1,4 @@
-downstream/summarization/output/metrics/results/R3_mdt_documentation_evaluator/tables/r3_evaluator_inputs.jsonl filter=lfs diff=lfs merge=lfs -text
-downstream/summarization/output/metrics/results/R3_mdt_documentation_evaluator/evaluations/r3_rubric_evaluations.jsonl filter=lfs diff=lfs merge=lfs -text
-downstream/summarization/output/metrics/results/scispacy_entity_f1/scispacy_entity_f1_all_models_per_sample.csv filter=lfs diff=lfs merge=lfs -text
-downstream/Role-specific/output/outputs/*/role_specific_r4_generations_full.jsonl filter=lfs diff=lfs merge=lfs -text
-downstream/Role-specific/output/outputs/*/role_specific_r4_references.jsonl filter=lfs diff=lfs merge=lfs -text
+publication/data/r3/r3_raw_outputs.jsonl filter=lfs diff=lfs merge=lfs -text
+publication/data/r3/r3_evaluations.jsonl filter=lfs diff=lfs merge=lfs -text
+publication/data/r4/raw_outputs.jsonl filter=lfs diff=lfs merge=lfs -text
+publication/data/r4/turn_criterion_results.csv filter=lfs diff=lfs merge=lfs -text

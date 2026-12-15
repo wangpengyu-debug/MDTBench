@@ -1,0 +1,20 @@
+{
+  "evaluated_model_cases": 7660,
+  "evaluation_cases": 702,
+  "models": 11,
+  "reference_support_inventory_cases": 728,
+  "reference_support_note": "Published Fig. 2d/Table 9 supports use 728 references, not the 702 evaluated cases. Only the 12 published aggregate counts are released.",
+  "model_case_counts": {
+    "FreedomIntelligence/HuatuoGPT-Vision-34B": 641,
+    "ZJU-AI4H/Hulu-Med-30A3": 702,
+    "claude-opus-4-8": 701,
+    "claude-sonnet-4-6": 702,
+    "gemini-3.5-flash": 702,
+    "gpt-5.5": 702,
+    "lingshu-medical-mllm/Lingshu-32B": 702,
+    "meta-llama/llama-4-maverick": 702,
+    "qwen/qwen3-vl-235b-a22b-instruct": 702,
+    "qwen/qwen3-vl-30b-a3b-instruct": 702,
+    "qwen/qwen3.7-plus": 702
+  }
+}

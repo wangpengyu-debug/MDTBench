@@ -1,0 +1,19 @@
+{
+  "source_case_reports": 5275,
+  "discussion_turns": 92489,
+  "mapped_specialist_roles": 245,
+  "extracted_images": 19004,
+  "top10_specialists_case_support": {
+    "Radiology": 4964,
+    "Internal Medicine": 3474,
+    "Pathology": 2937,
+    "Pharmacy": 2404,
+    "Infectious Diseases": 1949,
+    "Pulmonology": 1065,
+    "Nuclear Medicine": 1000,
+    "Neurology": 895,
+    "Medical Oncology": 878,
+    "Pediatrics": 765
+  },
+  "role_counting": "Distinct normalized attendance roles per case; Chair excluded."
+}

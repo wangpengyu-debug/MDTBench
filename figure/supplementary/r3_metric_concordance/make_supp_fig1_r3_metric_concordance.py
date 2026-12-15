@@ -25,15 +25,15 @@ from matplotlib.colors import LinearSegmentedColormap
 from scipy.stats import rankdata, spearmanr
 
 
-PROJECT_ROOT = Path("/srv2/pwan0442/mdt-genai")
-R3_TABLES = PROJECT_ROOT / "plot" / "R3" / "tables"
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+R3_TABLES = PROJECT_ROOT / "publication/data/r3"
 CASE_MODEL_PATH = R3_TABLES / "r3_case_model_scores.csv"
 FINAL_CORRELATION_PATH = R3_TABLES / "r3_metric_correlations.csv"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-FIGURE_DIR = SCRIPT_DIR / "figures"
-SOURCE_DIR = SCRIPT_DIR / "source_data"
-LOG_DIR = SCRIPT_DIR / "logs"
+FIGURE_DIR = PROJECT_ROOT / "publication/figures/supp_fig5"
+SOURCE_DIR = PROJECT_ROOT / "publication/derived/supp_fig5"
+LOG_DIR = SOURCE_DIR
 
 BOOTSTRAP_RESAMPLES = 1_000
 RANDOM_SEED = 42
@@ -44,7 +44,7 @@ METRICS = [
     {
         "column": "overall_rubric",
         "label": "Primary documentation score",
-        "short_label": "Primary documentation\nscore",
+        "short_label": "Documentation score",
         "aggregation": "case-model; both sections pooled",
         "definition": (
             "Criteria-only score: pooled positive weight earned minus pooled "
@@ -726,21 +726,16 @@ def main() -> None:
     metric_audit = build_metric_audit(scores)
     correlations, discrepancies = build_correlation_table(scores, final_correlations)
     relationships = select_panel_b_relationships(correlations)
-    points = panel_b_source_data(scores, relationships)
 
     metric_audit_path = SOURCE_DIR / "SuppFig1_metric_audit.csv"
     correlation_path = SOURCE_DIR / "SuppFig1_correlation_pairs.csv"
-    points_path = SOURCE_DIR / "SuppFig1_panel_b_model_case_data.csv"
     metric_audit.to_csv(metric_audit_path, index=False)
     correlations.to_csv(correlation_path, index=False)
-    points.to_csv(points_path, index=False)
     print(f"Wrote {metric_audit_path}")
     print(f"Wrote {correlation_path}")
-    print(f"Wrote {points_path}")
 
     make_panel_a(correlations)
-    make_panel_b(scores, correlations, relationships)
-    make_assembled_figure(scores, correlations, relationships)
+    # The submitted manuscript contains only the correlation matrix (Supp. Fig. 5).
     write_qc(scores, metric_audit, correlations, relationships, discrepancies)
 
     print("\nQC SUMMARY")

@@ -42,7 +42,7 @@ try:
 except ImportError:  # pragma: no cover
     tqdm = None
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
-ROOT = Path("/srv2/pwan0442/mdt-genai")
+ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_DATASET_ROOT = ROOT / "MDTBench_dataset"
 DEFAULT_OUTPUTS_ROOT = ROOT / "downstream/summarization/outputs"
 DEFAULT_RESULT_ROOT = ROOT / "downstream/summarization/metrics/results/hierarchical_factscore"

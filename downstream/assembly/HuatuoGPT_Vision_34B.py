@@ -21,8 +21,8 @@ os.environ.setdefault('PYTORCH_CUDA_ALLOC_CONF', 'expandable_segments:True')
 import torch
 from PIL import Image
 
-PROJECT_ROOT = Path('/srv2/pwan0442/mdt-genai')
-CLASSIFICATION_DIR = PROJECT_ROOT / 'downstream' / 'Classification'
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+CLASSIFICATION_DIR = PROJECT_ROOT / 'downstream' / 'assembly'
 DATASET_ROOT = PROJECT_ROOT / 'MDTBench_dataset'
 MODEL_PATH = PROJECT_ROOT / 'checkpoints' / 'HuatuoGPT-Vision-34B'
 VENDOR_DIR = CLASSIFICATION_DIR / 'vendor' / 'HuatuoGPT-Vision'

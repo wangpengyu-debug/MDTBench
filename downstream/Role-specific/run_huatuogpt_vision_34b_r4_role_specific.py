@@ -35,7 +35,7 @@ COMMON_SCRIPT = SCRIPT_DIR / "run_hulu_med_30a3_r4_role_specific.py"
 MODEL_NAME = "FreedomIntelligence/HuatuoGPT-Vision-34B"
 DEFAULT_MODEL_PATH = PROJECT_ROOT / "checkpoints" / "HuatuoGPT-Vision-34B"
 DEFAULT_HUATUO_CODE_ROOT = (
-    PROJECT_ROOT / "downstream" / "Classification" / "third_party" / "HuatuoGPT-Vision"
+    PROJECT_ROOT / "downstream" / "assembly" / "vendor" / "HuatuoGPT-Vision"
 )
 DEFAULT_DATASET_ROOT = PROJECT_ROOT / "MDTBench_dataset"
 DEFAULT_INDEX_JSONL = DEFAULT_DATASET_ROOT / "runs/2025/mdt_index.jsonl"

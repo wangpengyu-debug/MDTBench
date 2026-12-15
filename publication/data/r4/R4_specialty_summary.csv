@@ -1,0 +1,111 @@
+analysis_set,model,specialist,n_cases,n_turns,mean_role_score
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,Infectious Diseases,74,175,0.4474951929489744
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,Internal Medicine,109,263,0.4563635369013707
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,Medical Oncology,33,70,0.5360070549587356
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,Neurology,29,73,0.46340705501261503
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,Nuclear Medicine,31,57,0.2719033338331584
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,Pathology,97,183,0.3115912325885003
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,Pediatrics,45,120,0.43775108882584374
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,Pharmacy,107,174,0.5713334825530566
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,Pulmonology,39,92,0.45179656003984653
+common_turn,FreedomIntelligence/HuatuoGPT-Vision-34B,Radiology,188,515,0.3169397077657086
+common_turn,ZJU-AI4H/Hulu-Med-30A3,Infectious Diseases,74,175,0.5233001761388316
+common_turn,ZJU-AI4H/Hulu-Med-30A3,Internal Medicine,109,263,0.5443477366539399
+common_turn,ZJU-AI4H/Hulu-Med-30A3,Medical Oncology,33,70,0.602723957959252
+common_turn,ZJU-AI4H/Hulu-Med-30A3,Neurology,29,73,0.5558272102893376
+common_turn,ZJU-AI4H/Hulu-Med-30A3,Nuclear Medicine,31,57,0.3379648257563634
+common_turn,ZJU-AI4H/Hulu-Med-30A3,Pathology,97,183,0.3511335497722511
+common_turn,ZJU-AI4H/Hulu-Med-30A3,Pediatrics,45,120,0.6883471099978453
+common_turn,ZJU-AI4H/Hulu-Med-30A3,Pharmacy,107,174,0.658421378129796
+common_turn,ZJU-AI4H/Hulu-Med-30A3,Pulmonology,39,92,0.5644533723002393
+common_turn,ZJU-AI4H/Hulu-Med-30A3,Radiology,188,515,0.41091033021760287
+common_turn,claude-opus-4-8,Infectious Diseases,74,175,0.6834758570094704
+common_turn,claude-opus-4-8,Internal Medicine,109,263,0.6581316838094231
+common_turn,claude-opus-4-8,Medical Oncology,33,70,0.688254770284182
+common_turn,claude-opus-4-8,Neurology,29,73,0.6850120976853451
+common_turn,claude-opus-4-8,Nuclear Medicine,31,57,0.7492965529291639
+common_turn,claude-opus-4-8,Pathology,97,183,0.649629262989115
+common_turn,claude-opus-4-8,Pediatrics,45,120,0.778824944436464
+common_turn,claude-opus-4-8,Pharmacy,107,174,0.7244667445030867
+common_turn,claude-opus-4-8,Pulmonology,39,92,0.6987364341872017
+common_turn,claude-opus-4-8,Radiology,188,515,0.7453523822772823
+common_turn,claude-sonnet-4-6,Infectious Diseases,74,175,0.5204035751052558
+common_turn,claude-sonnet-4-6,Internal Medicine,109,263,0.5535122952503543
+common_turn,claude-sonnet-4-6,Medical Oncology,33,70,0.6167138205709634
+common_turn,claude-sonnet-4-6,Neurology,29,73,0.5831015275797709
+common_turn,claude-sonnet-4-6,Nuclear Medicine,31,57,0.5964223404161485
+common_turn,claude-sonnet-4-6,Pathology,97,183,0.439228222044037
+common_turn,claude-sonnet-4-6,Pediatrics,45,120,0.6990637918272723
+common_turn,claude-sonnet-4-6,Pharmacy,107,174,0.6311443467258206
+common_turn,claude-sonnet-4-6,Pulmonology,39,92,0.5969754600093475
+common_turn,claude-sonnet-4-6,Radiology,188,515,0.6036044387218003
+common_turn,gemini-3.5-flash,Infectious Diseases,74,175,0.4453965907730614
+common_turn,gemini-3.5-flash,Internal Medicine,109,263,0.5015512798272962
+common_turn,gemini-3.5-flash,Medical Oncology,33,70,0.5576955320589775
+common_turn,gemini-3.5-flash,Neurology,29,73,0.5830160214185194
+common_turn,gemini-3.5-flash,Nuclear Medicine,31,57,0.44536726851484326
+common_turn,gemini-3.5-flash,Pathology,97,183,0.3857477330757627
+common_turn,gemini-3.5-flash,Pediatrics,45,120,0.5931627158698236
+common_turn,gemini-3.5-flash,Pharmacy,107,174,0.4841006935242905
+common_turn,gemini-3.5-flash,Pulmonology,39,92,0.48373504000262313
+common_turn,gemini-3.5-flash,Radiology,188,515,0.5468932454539791
+common_turn,gpt-5.5,Infectious Diseases,74,175,0.8661453083797622
+common_turn,gpt-5.5,Internal Medicine,109,263,0.7683298985699513
+common_turn,gpt-5.5,Medical Oncology,33,70,0.8569703436930328
+common_turn,gpt-5.5,Neurology,29,73,0.8045714492330126
+common_turn,gpt-5.5,Nuclear Medicine,31,57,0.9065242081237953
+common_turn,gpt-5.5,Pathology,97,183,0.8676995868638427
+common_turn,gpt-5.5,Pediatrics,45,120,0.8518935539315441
+common_turn,gpt-5.5,Pharmacy,107,174,0.8908747282192176
+common_turn,gpt-5.5,Pulmonology,39,92,0.8716198746313836
+common_turn,gpt-5.5,Radiology,188,515,0.8714590257976895
+common_turn,lingshu-medical-mllm/Lingshu-32B,Infectious Diseases,74,175,0.5765574301515478
+common_turn,lingshu-medical-mllm/Lingshu-32B,Internal Medicine,109,263,0.5683679634855604
+common_turn,lingshu-medical-mllm/Lingshu-32B,Medical Oncology,33,70,0.5991489322224617
+common_turn,lingshu-medical-mllm/Lingshu-32B,Neurology,29,73,0.5787718820112052
+common_turn,lingshu-medical-mllm/Lingshu-32B,Nuclear Medicine,31,57,0.6273277420129846
+common_turn,lingshu-medical-mllm/Lingshu-32B,Pathology,97,183,0.5438786818262872
+common_turn,lingshu-medical-mllm/Lingshu-32B,Pediatrics,45,120,0.6179118480013088
+common_turn,lingshu-medical-mllm/Lingshu-32B,Pharmacy,107,174,0.6560157504892122
+common_turn,lingshu-medical-mllm/Lingshu-32B,Pulmonology,39,92,0.6445958159369285
+common_turn,lingshu-medical-mllm/Lingshu-32B,Radiology,188,515,0.546025612840428
+common_turn,meta-llama/llama-4-maverick,Infectious Diseases,74,175,0.6222620887671308
+common_turn,meta-llama/llama-4-maverick,Internal Medicine,109,263,0.5836720063956122
+common_turn,meta-llama/llama-4-maverick,Medical Oncology,33,70,0.6540807211773598
+common_turn,meta-llama/llama-4-maverick,Neurology,29,73,0.7070009907721431
+common_turn,meta-llama/llama-4-maverick,Nuclear Medicine,31,57,0.699498116835578
+common_turn,meta-llama/llama-4-maverick,Pathology,97,183,0.5750626549718482
+common_turn,meta-llama/llama-4-maverick,Pediatrics,45,120,0.6753017937944409
+common_turn,meta-llama/llama-4-maverick,Pharmacy,107,174,0.6647666445004173
+common_turn,meta-llama/llama-4-maverick,Pulmonology,39,92,0.7324661414175481
+common_turn,meta-llama/llama-4-maverick,Radiology,188,515,0.604633299862942
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,Infectious Diseases,74,175,0.45097773741975417
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,Internal Medicine,109,263,0.4785653107110932
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,Medical Oncology,33,70,0.5038943132808679
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,Neurology,29,73,0.5809892126854255
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,Nuclear Medicine,31,57,0.42631274012078973
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,Pathology,97,183,0.43024273466333895
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,Pediatrics,45,120,0.6128668654783851
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,Pharmacy,107,174,0.4532094475967024
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,Pulmonology,39,92,0.5678511790260511
+common_turn,qwen/qwen3-vl-235b-a22b-instruct,Radiology,188,515,0.4507000333862324
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,Infectious Diseases,74,175,0.34015179473498797
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,Internal Medicine,109,263,0.37348064106436063
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,Medical Oncology,33,70,0.46646854297274465
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,Neurology,29,73,0.48557899497464363
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,Nuclear Medicine,31,57,0.3427806528219325
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,Pathology,97,183,0.31196060246526336
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,Pediatrics,45,120,0.4956693116705371
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,Pharmacy,107,174,0.34941596232755795
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,Pulmonology,39,92,0.42102476274790845
+common_turn,qwen/qwen3-vl-30b-a3b-instruct,Radiology,188,515,0.33512465223242316
+common_turn,qwen/qwen3.7-plus,Infectious Diseases,74,175,0.45997217929907
+common_turn,qwen/qwen3.7-plus,Internal Medicine,109,263,0.46769208494842657
+common_turn,qwen/qwen3.7-plus,Medical Oncology,33,70,0.44762981859410433
+common_turn,qwen/qwen3.7-plus,Neurology,29,73,0.40720183284647427
+common_turn,qwen/qwen3.7-plus,Nuclear Medicine,31,57,0.384251482569336
+common_turn,qwen/qwen3.7-plus,Pathology,97,183,0.31202943276231604
+common_turn,qwen/qwen3.7-plus,Pediatrics,45,120,0.5068281061712434
+common_turn,qwen/qwen3.7-plus,Pharmacy,107,174,0.4662041584489184
+common_turn,qwen/qwen3.7-plus,Pulmonology,39,92,0.45217582313490234
+common_turn,qwen/qwen3.7-plus,Radiology,188,515,0.3863470204903573

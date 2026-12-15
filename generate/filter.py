@@ -1,6 +1,6 @@
 from pathlib import Path
 
-ROOT = Path('/srv2/pwan0442/mdt-genai')
+ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_ROOT = ROOT / 'generate' / 'year_filtered_after_2019'
 MIN_PUBLICATION_YEAR_EXCLUSIVE = 2019
 KEEP_UNKNOWN_YEAR = False

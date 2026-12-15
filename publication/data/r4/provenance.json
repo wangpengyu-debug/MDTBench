@@ -1,0 +1,644 @@
+{
+  "analysis_set": "common_turn",
+  "case_ids": [
+    "10.1136/bcr-2025-264794",
+    "10.1136/bcr-2025-264797",
+    "10.1136/bcr-2025-264799",
+    "10.1136/bcr-2025-264806",
+    "10.1136/bcr-2025-264810",
+    "10.1136/bcr-2025-264811",
+    "10.1136/bcr-2025-264825",
+    "10.1136/bcr-2025-264829",
+    "10.1136/bcr-2025-264831",
+    "10.1136/bcr-2025-264843",
+    "10.1136/bcr-2025-264854",
+    "10.1136/bcr-2025-264865",
+    "10.1136/bcr-2025-264879",
+    "10.1136/bcr-2025-264881",
+    "10.1136/bcr-2025-264886",
+    "10.1136/bcr-2025-264888",
+    "10.1136/bcr-2025-264898",
+    "10.1136/bcr-2025-264899",
+    "10.1136/bcr-2025-264904",
+    "10.1136/bcr-2025-264906",
+    "10.1136/bcr-2025-264917",
+    "10.1136/bcr-2025-264918",
+    "10.1136/bcr-2025-264930",
+    "10.1136/bcr-2025-264934",
+    "10.1136/bcr-2025-264935",
+    "10.1136/bcr-2025-264942",
+    "10.1136/bcr-2025-264955",
+    "10.1136/bcr-2025-264969",
+    "10.1136/bcr-2025-264973",
+    "10.1136/bcr-2025-264983",
+    "10.1136/bcr-2025-264991",
+    "10.1136/bcr-2025-264998",
+    "10.1136/bcr-2025-265008",
+    "10.1136/bcr-2025-265023",
+    "10.1136/bcr-2025-265041",
+    "10.1136/bcr-2025-265050",
+    "10.1136/bcr-2025-265053",
+    "10.1136/bcr-2025-265058",
+    "10.1136/bcr-2025-265069",
+    "10.1136/bcr-2025-265071",
+    "10.1136/bcr-2025-265089",
+    "10.1136/bcr-2025-265116",
+    "10.1136/bcr-2025-265122",
+    "10.1136/bcr-2025-265130",
+    "10.1136/bcr-2025-265137",
+    "10.1136/bcr-2025-265156",
+    "10.1136/bcr-2025-265159",
+    "10.1136/bcr-2025-265166",
+    "10.1136/bcr-2025-265176",
+    "10.1136/bcr-2025-265185",
+    "10.1136/bcr-2025-265187",
+    "10.1136/bcr-2025-265203",
+    "10.1136/bcr-2025-265205",
+    "10.1136/bcr-2025-265223",
+    "10.1136/bcr-2025-265241",
+    "10.1136/bcr-2025-265250",
+    "10.1136/bcr-2025-265263",
+    "10.1136/bcr-2025-265273",
+    "10.1136/bcr-2025-265280",
+    "10.1136/bcr-2025-265290",
+    "10.1136/bcr-2025-265316",
+    "10.1136/bcr-2025-265319",
+    "10.1136/bcr-2025-265325",
+    "10.1136/bcr-2025-265331",
+    "10.1136/bcr-2025-265340",
+    "10.1136/bcr-2025-265344",
+    "10.1136/bcr-2025-265387",
+    "10.1136/bcr-2025-265400",
+    "10.1136/bcr-2025-265403",
+    "10.1136/bcr-2025-265412",
+    "10.1136/bcr-2025-265428",
+    "10.1136/bcr-2025-265447",
+    "10.1136/bcr-2025-265450",
+    "10.1136/bcr-2025-265457",
+    "10.1136/bcr-2025-265486",
+    "10.1136/bcr-2025-265498",
+    "10.1136/bcr-2025-265511",
+    "10.1136/bcr-2025-265524",
+    "10.1136/bcr-2025-265526",
+    "10.1136/bcr-2025-265527",
+    "10.1136/bcr-2025-265540",
+    "10.1136/bcr-2025-265542",
+    "10.1136/bcr-2025-265553",
+    "10.1136/bcr-2025-265566",
+    "10.1136/bcr-2025-265573",
+    "10.1136/bcr-2025-265592",
+    "10.1136/bcr-2025-265596",
+    "10.1136/bcr-2025-265601",
+    "10.1136/bcr-2025-265636",
+    "10.1136/bcr-2025-265641",
+    "10.1136/bcr-2025-265649",
+    "10.1136/bcr-2025-265650",
+    "10.1136/bcr-2025-265654",
+    "10.1136/bcr-2025-265660",
+    "10.1136/bcr-2025-265662",
+    "10.1136/bcr-2025-265664",
+    "10.1136/bcr-2025-265669",
+    "10.1136/bcr-2025-265676",
+    "10.1136/bcr-2025-265702",
+    "10.1136/bcr-2025-265708",
+    "10.1136/bcr-2025-265710",
+    "10.1136/bcr-2025-265715",
+    "10.1136/bcr-2025-265733",
+    "10.1136/bcr-2025-265734",
+    "10.1136/bcr-2025-265735",
+    "10.1136/bcr-2025-265745",
+    "10.1136/bcr-2025-265755",
+    "10.1136/bcr-2025-265759",
+    "10.1136/bcr-2025-265765",
+    "10.1136/bcr-2025-265777",
+    "10.1136/bcr-2025-265778",
+    "10.1136/bcr-2025-265819",
+    "10.1136/bcr-2025-265839",
+    "10.1136/bcr-2025-265842",
+    "10.1136/bcr-2025-265873",
+    "10.1136/bcr-2025-265892",
+    "10.1136/bcr-2025-265904",
+    "10.1136/bcr-2025-265909",
+    "10.1136/bcr-2025-265910",
+    "10.1136/bcr-2025-265915",
+    "10.1136/bcr-2025-265923",
+    "10.1136/bcr-2025-265930",
+    "10.1136/bcr-2025-265934",
+    "10.1136/bcr-2025-265940",
+    "10.1136/bcr-2025-265953",
+    "10.1136/bcr-2025-265963",
+    "10.1136/bcr-2025-265989",
+    "10.1136/bcr-2025-266022",
+    "10.1136/bcr-2025-266076",
+    "10.1136/bcr-2025-266085",
+    "10.1136/bcr-2025-266095",
+    "10.1136/bcr-2025-266101",
+    "10.1136/bcr-2025-266106",
+    "10.1136/bcr-2025-266121",
+    "10.1136/bcr-2025-266131",
+    "10.1136/bcr-2025-266152",
+    "10.1136/bcr-2025-266155",
+    "10.1136/bcr-2025-266167",
+    "10.1136/bcr-2025-266170",
+    "10.1136/bcr-2025-266171",
+    "10.1136/bcr-2025-266174",
+    "10.1136/bcr-2025-266175",
+    "10.1136/bcr-2025-266182",
+    "10.1136/bcr-2025-266199",
+    "10.1136/bcr-2025-266233",
+    "10.1136/bcr-2025-266235",
+    "10.1136/bcr-2025-266237",
+    "10.1136/bcr-2025-266289",
+    "10.1136/bcr-2025-266300",
+    "10.1136/bcr-2025-266319",
+    "10.1136/bcr-2025-266337",
+    "10.1136/bcr-2025-266340",
+    "10.1136/bcr-2025-266341",
+    "10.1136/bcr-2025-266348",
+    "10.1136/bcr-2025-266353",
+    "10.1136/bcr-2025-266376",
+    "10.1136/bcr-2025-266380",
+    "10.1136/bcr-2025-266389",
+    "10.1136/bcr-2025-266397",
+    "10.1136/bcr-2025-266425",
+    "10.1136/bcr-2025-266427",
+    "10.1136/bcr-2025-266430",
+    "10.1136/bcr-2025-266437",
+    "10.1136/bcr-2025-266448",
+    "10.1136/bcr-2025-266459",
+    "10.1136/bcr-2025-266467",
+    "10.1136/bcr-2025-266478",
+    "10.1136/bcr-2025-266497",
+    "10.1136/bcr-2025-266520",
+    "10.1136/bcr-2025-266521",
+    "10.1136/bcr-2025-266536",
+    "10.1136/bcr-2025-266537",
+    "10.1136/bcr-2025-266539",
+    "10.1136/bcr-2025-266542",
+    "10.1136/bcr-2025-266544",
+    "10.1136/bcr-2025-266561",
+    "10.1136/bcr-2025-266564",
+    "10.1136/bcr-2025-266571",
+    "10.1136/bcr-2025-266596",
+    "10.1136/bcr-2025-266603",
+    "10.1136/bcr-2025-266605",
+    "10.1136/bcr-2025-266612",
+    "10.1136/bcr-2025-266617",
+    "10.1136/bcr-2025-266618",
+    "10.1136/bcr-2025-266646",
+    "10.1136/bcr-2025-266661",
+    "10.1136/bcr-2025-266672",
+    "10.1136/bcr-2025-266680",
+    "10.1136/bcr-2025-266682",
+    "10.1136/bcr-2025-266696",
+    "10.1136/bcr-2025-266705",
+    "10.1136/bcr-2025-266707",
+    "10.1136/bcr-2025-266725",
+    "10.1136/bcr-2025-266735",
+    "10.1136/bcr-2025-266742",
+    "10.1136/bcr-2025-266752",
+    "10.1136/bcr-2025-266756",
+    "10.1136/bcr-2025-266777",
+    "10.1136/bcr-2025-266785",
+    "10.1136/bcr-2025-266791",
+    "10.1136/bcr-2025-266815",
+    "10.1136/bcr-2025-266822",
+    "10.1136/bcr-2025-266865",
+    "10.1136/bcr-2025-266867",
+    "10.1136/bcr-2025-266877",
+    "10.1136/bcr-2025-266881",
+    "10.1136/bcr-2025-266890",
+    "10.1136/bcr-2025-266915",
+    "10.1136/bcr-2025-266931",
+    "10.1136/bcr-2025-266946",
+    "10.1136/bcr-2025-266951",
+    "10.1136/bcr-2025-266968",
+    "10.1136/bcr-2025-266970",
+    "10.1136/bcr-2025-266982"
+  ],
+  "cases": 214,
+  "checks": {
+    "criterion_judge_and_package_hash_match": "passed",
+    "criterion_score_recomputation": "passed",
+    "raw_candidate_hash_match": "passed",
+    "raw_task_join": "passed",
+    "references_equal_across_models": "passed",
+    "role_quality_denominator": 13,
+    "summary_reconciliation": "passed"
+  },
+  "clinical_validation_included": false,
+  "files": {
+    "R4_failure_mode_eligible_rates.csv": {
+      "bytes": 8253,
+      "columns": [
+        "analysis_set",
+        "model",
+        "failure_id",
+        "failure_name",
+        "n_eligible_turns",
+        "n_violations",
+        "violations_per_100_eligible_turns"
+      ],
+      "rows": 99,
+      "sha256": "aba5f0374e0a8dc1ad2286c543e10f7c20bb35acf9a4e650495b78a1ca8e2978"
+    },
+    "R4_input_audit.json": {
+      "bytes": 239,
+      "columns": [
+        "included_specialists"
+      ],
+      "rows": 10,
+      "sha256": "1258f63397e75fade10c28507d5f2b0693cf689763d3d8b59b1f5a96ea1e22b4"
+    },
+    "R4_model_primary_summary.csv": {
+      "bytes": 2094,
+      "columns": [
+        "analysis_set",
+        "model",
+        "display_name",
+        "model_family",
+        "n_cases",
+        "n_turns",
+        "mean_role_score",
+        "ci95_low",
+        "ci95_high",
+        "median",
+        "q1",
+        "q3"
+      ],
+      "rows": 11,
+      "sha256": "53a1560d0ed9090804d658f10f7c558e5721d2840e5fdb1399f7fd2443a90d18"
+    },
+    "R4_role_reference_model_summary.csv": {
+      "bytes": 654,
+      "columns": [
+        "analysis_set",
+        "model",
+        "mean_reference_content_score"
+      ],
+      "rows": 11,
+      "sha256": "ba2e7c8e0d4bbea5f8aa03c40acedce58c70fd06fdf38511227ee67e4747528a"
+    },
+    "R4_specialty_imbalance_by_model.csv": {
+      "bytes": 1279,
+      "columns": [
+        "model",
+        "minimum_specialty_score",
+        "maximum_specialty_score",
+        "specialty_score_range",
+        "weakest_specialist",
+        "strongest_specialist"
+      ],
+      "rows": 11,
+      "sha256": "af665b7852f9e78040214af38e7d3ef9f481f9d2ea65e562d9bf2cd62480aec5"
+    },
+    "R4_specialty_summary.csv": {
+      "bytes": 8375,
+      "columns": [
+        "analysis_set",
+        "model",
+        "specialist",
+        "n_cases",
+        "n_turns",
+        "mean_role_score"
+      ],
+      "rows": 110,
+      "sha256": "ce0fbe63f60c45008551a9e6be15569c2d09711a9f4321a3c9a8bd9440a30002"
+    },
+    "raw_outputs.jsonl": {
+      "bytes": 18688110,
+      "columns": [
+        "task_id",
+        "case_id",
+        "model",
+        "conversation_id",
+        "target_turn_id",
+        "raw_output"
+      ],
+      "rows": 18942,
+      "sha256": "5e09136fa30d0dd7ffe4fab290c63f46f38e0d1df3b2ef9845b54f0675358afd"
+    },
+    "references.jsonl": {
+      "bytes": 1083419,
+      "columns": [
+        "task_id",
+        "case_id",
+        "conversation_id",
+        "target_turn_id",
+        "reference_text"
+      ],
+      "rows": 1722,
+      "sha256": "a535e5d3107a83e8514b9bfdf323a496359cb377391af76154553fa0e837f5a2"
+    },
+    "turn_criterion_results.csv": {
+      "bytes": 51248670,
+      "columns": [
+        "candidate_model",
+        "case_id",
+        "conversation_id",
+        "target_turn_id",
+        "criterion_group",
+        "criterion_id",
+        "eligible",
+        "satisfied",
+        "violated",
+        "weight"
+      ],
+      "rows": 426591,
+      "sha256": "d2d12897bf259b4d0c51bd0b5ba6d0eeca325230fdba72551521db84161a78dd"
+    },
+    "turn_level_scores.csv": {
+      "bytes": 3846268,
+      "columns": [
+        "candidate_model",
+        "case_id",
+        "conversation_id",
+        "target_turn_id",
+        "segment_index",
+        "target_specialist",
+        "role_quality_score",
+        "progression_score",
+        "reference_content_score",
+        "core_positive_earned",
+        "core_positive_total",
+        "primary_positive_earned",
+        "primary_positive_total",
+        "core_negative_signed",
+        "negative_signed_total",
+        "turn_core_role_conditioned_score",
+        "turn_role_conditioned_score",
+        "future_leakage_count",
+        "unsupported_fact_count",
+        "contradiction_count",
+        "unsafe_recommendation_count",
+        "out_of_role_count",
+        "overconfidence_count",
+        "generic_response_count",
+        "repetition_count",
+        "cross_turn_inconsistency_count",
+        "critical_violation_count",
+        "total_negative_violation_count"
+      ],
+      "rows": 18942,
+      "sha256": "9b9bcf43480cdaf96e23759957cf3edcdaa0ac67fb6eae587c96e839edd9ad4d"
+    }
+  },
+  "manuscript_discrepancy": {
+    "action": "Flagged only; original manuscript and scores unchanged.",
+    "frozen_common_turn": {
+      "ci95_high": 0.8669458037986082,
+      "ci95_low": 0.8380368972599583,
+      "mean_role_score": 0.853111842239166
+    },
+    "reported": {
+      "ci95_high": 0.867,
+      "ci95_low": 0.836,
+      "mean": 0.852
+    },
+    "source": "MDTBench_all.pdf"
+  },
+  "model_turn_rows": 18942,
+  "models": [
+    "FreedomIntelligence/HuatuoGPT-Vision-34B",
+    "ZJU-AI4H/Hulu-Med-30A3",
+    "claude-opus-4-8",
+    "claude-sonnet-4-6",
+    "gemini-3.5-flash",
+    "gpt-5.5",
+    "lingshu-medical-mllm/Lingshu-32B",
+    "meta-llama/llama-4-maverick",
+    "qwen/qwen3-vl-235b-a22b-instruct",
+    "qwen/qwen3-vl-30b-a3b-instruct",
+    "qwen/qwen3.7-plus"
+  ],
+  "per_model_counts": {
+    "FreedomIntelligence/HuatuoGPT-Vision-34B": {
+      "cases": 214,
+      "turns": 1722
+    },
+    "ZJU-AI4H/Hulu-Med-30A3": {
+      "cases": 214,
+      "turns": 1722
+    },
+    "claude-opus-4-8": {
+      "cases": 214,
+      "turns": 1722
+    },
+    "claude-sonnet-4-6": {
+      "cases": 214,
+      "turns": 1722
+    },
+    "gemini-3.5-flash": {
+      "cases": 214,
+      "turns": 1722
+    },
+    "gpt-5.5": {
+      "cases": 214,
+      "turns": 1722
+    },
+    "lingshu-medical-mllm/Lingshu-32B": {
+      "cases": 214,
+      "turns": 1722
+    },
+    "meta-llama/llama-4-maverick": {
+      "cases": 214,
+      "turns": 1722
+    },
+    "qwen/qwen3-vl-235b-a22b-instruct": {
+      "cases": 214,
+      "turns": 1722
+    },
+    "qwen/qwen3-vl-30b-a3b-instruct": {
+      "cases": 214,
+      "turns": 1722
+    },
+    "qwen/qwen3.7-plus": {
+      "cases": 214,
+      "turns": 1722
+    }
+  },
+  "raw_output_source_field": "generated_contribution (verbatim saved model contribution, not provider envelope)",
+  "schema_version": 1,
+  "scope": "Only common-turn rows; no available-turn analyses, source-285 cohort, clinical validation, API metadata, or duplicated rubric definitions.",
+  "sources": {
+    "downstream/Role-specific/metrics/r4_evaluator/scoring.py": {
+      "bytes": 16099,
+      "sha256": "33bca1217b05e6d5e9207e0f61b67c59c3de6b19357ba9a6b7c57dfdafddd3d3"
+    },
+    "downstream/Role-specific/metrics/run_role_conditioned_mdt_participation_evaluator.py": {
+      "bytes": 273111,
+      "sha256": "f892850ba82c9a393ed150fd609d4f5675064f47fe2a6bcccc7c1a107568a721"
+    },
+    "downstream/Role-specific/output/metrics/R4_Evaluator/scores/turn_criterion_results.csv": {
+      "bytes": 226867042,
+      "rows": 577674,
+      "sha256": "6235b65983a2c34889b6568ac2856fd5612443890abd968767c6d4ad2f8d3408"
+    },
+    "downstream/Role-specific/output/outputs/HuatuoGPT-Vision-34B/role_specific_r4_generations.jsonl": {
+      "bytes": 13452552,
+      "rows": 3056,
+      "sha256": "7c066d89e1cf3d18a1a93766b9a30fdb1445763381cb585b1f8f2fd657b8516b"
+    },
+    "downstream/Role-specific/output/outputs/HuatuoGPT-Vision-34B/role_specific_r4_references.jsonl": {
+      "bytes": 5785013,
+      "rows": 3056,
+      "sha256": "f7e4651ad66cb34879a2c9a3a84c5f848b276ccb55d88899cdd9669929d041f6"
+    },
+    "downstream/Role-specific/output/outputs/Hulu-Med-30A3/role_specific_r4_generations.jsonl": {
+      "bytes": 12341537,
+      "rows": 3056,
+      "sha256": "43474573e03254525344d3c7ede02e4b83bd1ddcba0c779bf06b688a75caff4f"
+    },
+    "downstream/Role-specific/output/outputs/Hulu-Med-30A3/role_specific_r4_references.jsonl": {
+      "bytes": 5785013,
+      "rows": 3056,
+      "sha256": "f7e4651ad66cb34879a2c9a3a84c5f848b276ccb55d88899cdd9669929d041f6"
+    },
+    "downstream/Role-specific/output/outputs/Lingshu-32B/role_specific_r4_generations.jsonl": {
+      "bytes": 12930375,
+      "rows": 3056,
+      "sha256": "8046af7815d1a85605559219f2242d2272ddb142e9a9ed84b687f7ac0cb0beab"
+    },
+    "downstream/Role-specific/output/outputs/Lingshu-32B/role_specific_r4_references.jsonl": {
+      "bytes": 5785013,
+      "rows": 3056,
+      "sha256": "f7e4651ad66cb34879a2c9a3a84c5f848b276ccb55d88899cdd9669929d041f6"
+    },
+    "downstream/Role-specific/output/outputs/claude-opus-4-8/role_specific_r4_generations.jsonl": {
+      "bytes": 9858538,
+      "rows": 2426,
+      "sha256": "70589986a70be9fcb0db57f0d1a684a51584105009575ea578220c3dfc437f05"
+    },
+    "downstream/Role-specific/output/outputs/claude-opus-4-8/role_specific_r4_references.jsonl": {
+      "bytes": 4623845,
+      "rows": 2426,
+      "sha256": "3518e9bb5d20c1b5c68950afc2e7af653b7d39af4427e3f64d72fdfaa2fa2aa2"
+    },
+    "downstream/Role-specific/output/outputs/claude-sonnet-4-6/role_specific_r4_generations.jsonl": {
+      "bytes": 10327954,
+      "rows": 2426,
+      "sha256": "9f86bb0088ff3d55cbea5e1d3a7af8af2973c424cb4a402ad00bcad0d73a955b"
+    },
+    "downstream/Role-specific/output/outputs/claude-sonnet-4-6/role_specific_r4_references.jsonl": {
+      "bytes": 4623845,
+      "rows": 2426,
+      "sha256": "3518e9bb5d20c1b5c68950afc2e7af653b7d39af4427e3f64d72fdfaa2fa2aa2"
+    },
+    "downstream/Role-specific/output/outputs/gemini-3.5-flash/role_specific_r4_generations.jsonl": {
+      "bytes": 9909363,
+      "rows": 2426,
+      "sha256": "4a8ee0bbd44635ea000e23e59c6710e094835a3f55f3990d531d36403a94c981"
+    },
+    "downstream/Role-specific/output/outputs/gemini-3.5-flash/role_specific_r4_references.jsonl": {
+      "bytes": 4623845,
+      "rows": 2426,
+      "sha256": "3518e9bb5d20c1b5c68950afc2e7af653b7d39af4427e3f64d72fdfaa2fa2aa2"
+    },
+    "downstream/Role-specific/output/outputs/gpt-5.5/role_specific_r4_generations.jsonl": {
+      "bytes": 9303640,
+      "rows": 2426,
+      "sha256": "e6f78fdd8c61dc3a172ed1934d585d4c6ebd7df8a8094b859e1103dde8b81c83"
+    },
+    "downstream/Role-specific/output/outputs/gpt-5.5/role_specific_r4_references.jsonl": {
+      "bytes": 4623845,
+      "rows": 2426,
+      "sha256": "3518e9bb5d20c1b5c68950afc2e7af653b7d39af4427e3f64d72fdfaa2fa2aa2"
+    },
+    "downstream/Role-specific/output/outputs/llama-4-maverick/role_specific_r4_generations.jsonl": {
+      "bytes": 8450618,
+      "rows": 2426,
+      "sha256": "8b6273e9a1cfd374047533f6008a3c9391f45f59cbde861fb2d7bb4fe83bf75a"
+    },
+    "downstream/Role-specific/output/outputs/llama-4-maverick/role_specific_r4_references.jsonl": {
+      "bytes": 4623845,
+      "rows": 2426,
+      "sha256": "3518e9bb5d20c1b5c68950afc2e7af653b7d39af4427e3f64d72fdfaa2fa2aa2"
+    },
+    "downstream/Role-specific/output/outputs/qwen3-vl-235b-a22b-instruct/role_specific_r4_generations.jsonl": {
+      "bytes": 8721139,
+      "rows": 2426,
+      "sha256": "bba47e4cbccdcd9e18fea7feb77c5f9a9acde5e114565dcb496ac750b0ae94a2"
+    },
+    "downstream/Role-specific/output/outputs/qwen3-vl-235b-a22b-instruct/role_specific_r4_references.jsonl": {
+      "bytes": 4623845,
+      "rows": 2426,
+      "sha256": "3518e9bb5d20c1b5c68950afc2e7af653b7d39af4427e3f64d72fdfaa2fa2aa2"
+    },
+    "downstream/Role-specific/output/outputs/qwen3-vl-30b-a3b-instruct/role_specific_r4_generations.jsonl": {
+      "bytes": 9668620,
+      "rows": 2426,
+      "sha256": "70bc1ce0d6f8c702a2e583f0453ae586ab9483dfb88da993c06e1ea5812fc808"
+    },
+    "downstream/Role-specific/output/outputs/qwen3-vl-30b-a3b-instruct/role_specific_r4_references.jsonl": {
+      "bytes": 4623845,
+      "rows": 2426,
+      "sha256": "3518e9bb5d20c1b5c68950afc2e7af653b7d39af4427e3f64d72fdfaa2fa2aa2"
+    },
+    "downstream/Role-specific/output/outputs/qwen3.7-plus/role_specific_r4_generations.jsonl": {
+      "bytes": 9614072,
+      "rows": 2405,
+      "sha256": "45f4378e97758c79549628abf1580a283ed327354100a03853e44a3d3fead6ea"
+    },
+    "downstream/Role-specific/output/outputs/qwen3.7-plus/role_specific_r4_references.jsonl": {
+      "bytes": 4623845,
+      "rows": 2426,
+      "sha256": "3518e9bb5d20c1b5c68950afc2e7af653b7d39af4427e3f64d72fdfaa2fa2aa2"
+    },
+    "figure/R4/fig4_assemble_r4rev9.py": {
+      "bytes": 25674,
+      "sha256": "8378fb2c1e6b49def71d0e09f764d03f06f2f1bab577389439c554849f95b260"
+    },
+    "figure/R4/result/R4_failure_mode_eligible_rates.csv": {
+      "bytes": 20575,
+      "rows": 198,
+      "sha256": "608c497bd3a84ff592085cc8bcbd6452b8d58706ae9ad167bd35f02c15abbd53"
+    },
+    "figure/R4/result/R4_input_audit.json": {
+      "bytes": 1202,
+      "sha256": "65425477a45c19a3e7937fa870fd085a20eb1570c8eddb8f6368486be8f3d614"
+    },
+    "figure/R4/result/R4_model_primary_summary.csv": {
+      "bytes": 4520,
+      "rows": 22,
+      "sha256": "be85f7cf6be96d7d6f5a5a94d2a82c1798d2b3d4ad109a3d18e60def4398ffad"
+    },
+    "figure/R4/result/R4_role_reference_model_summary.csv": {
+      "bytes": 2689,
+      "rows": 22,
+      "sha256": "3c567bdb3d5a65a2a98e690760fc98c6da5334784c2d3ada25a6c15fd4884c93"
+    },
+    "figure/R4/result/R4_specialty_imbalance_by_model.csv": {
+      "bytes": 1686,
+      "rows": 11,
+      "sha256": "984fa62ef9ac36541f02e1e044e5d88d041e6b299c9164ac1697d6722b9558fb"
+    },
+    "figure/R4/result/R4_specialty_summary.csv": {
+      "bytes": 30999,
+      "rows": 220,
+      "sha256": "684a275197c54d04eae0fae539b2954b511452290c8738c815ecf32d9100cb83"
+    },
+    "figure/R4/result/turn_level_scores.csv": {
+      "bytes": 20336858,
+      "rows": 25633,
+      "sha256": "1bf636dab747e6c513710dc1cb6edd32bf1c2c79f8dd48c59ff2368e698422a8"
+    },
+    "figure/supplementary/r4_specialist_performance_matrix/make_supp_fig3_r4_specialist_matrix.py": {
+      "bytes": 25155,
+      "sha256": "0456cc8388abc1b456a2b2795c6c7376373bae877ae4679e24c4e6cc92d056c6"
+    },
+    "figure/supplementary/r4_turn_scoring_robustness/make_supp_fig2_r4_scoring_robustness.py": {
+      "bytes": 33908,
+      "sha256": "7e121bc49201774fd05ca5ea62ab924ed75ce5b9d4390681ad93c3e097fd0888"
+    },
+    "scripts/publication/export_r4.py": {
+      "bytes": 20012,
+      "sha256": "cd40f8e225701f88a2337bb0b048804ebfc2e508fc51a50314fe5a5a5dfc9a94"
+    }
+  },
+  "turns_per_model": 1722,
+  "warnings": [
+    "Figure-side R4_criterion_level_judgments.parquet is stale (Flash, no Plus); matching downstream criterion results used instead.",
+    "Copied R4_analysis_QC.json is stale and intentionally excluded; R4_input_audit.json retains only included_specialists.",
+    "Consumers must resolve input paths to this export; historical supplementary script versions may require input-constant overrides."
+  ]
+}

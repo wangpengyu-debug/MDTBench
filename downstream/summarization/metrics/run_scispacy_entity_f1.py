@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
-PROJECT_ROOT = Path("/srv2/pwan0442/mdt-genai")
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_DATASET_ROOT = PROJECT_ROOT / "MDTBench_dataset"
 DEFAULT_OUTPUTS_ROOT = PROJECT_ROOT / "downstream/summarization/outputs"
 DEFAULT_RESULT_ROOT = PROJECT_ROOT / "downstream/summarization/metrics/results/scispacy_entity_f1"

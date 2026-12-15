@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-ROOT = Path('/srv2/pwan0442/mdt-genai')
+ROOT = Path(__file__).resolve().parents[1]
 FILTERED_INDEX_CSV = ROOT / 'generate' / 'year_filtered_after_2019' / 'index.csv'
 DATASET_ROOT = ROOT / 'generate' / 'mdt_transcript_dataset'
 

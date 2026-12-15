@@ -1,0 +1,49 @@
+diff --git a/llava/model/language_model/llava_llama.py b/llava/model/language_model/llava_llama.py
+index 4d51357..40b173b 100644
+--- a/llava/model/language_model/llava_llama.py
++++ b/llava/model/language_model/llava_llama.py
+@@ -28,6 +28,12 @@ from transformers.modeling_outputs import CausalLMOutputWithPast
+ 
+ from ..llava_arch import LlavaMetaModel, LlavaMetaForCausalLM
+ 
++try:
++    import flash_attn  # noqa: F401
++    _ATTN_IMPLEMENTATION = "flash_attention_2"
++except ImportError:
++    _ATTN_IMPLEMENTATION = "eager"
++
+ 
+ class LlavaConfig(LlamaConfig):
+     model_type = "llava_llama"
+@@ -44,8 +50,8 @@ class LlavaLlamaForCausalLM(LlamaForCausalLM, LlavaMetaForCausalLM):
+     config_class = LlavaConfig
+ 
+     def __init__(self, config, init_vision_encoder_from_ckpt=False):
+-        config._attn_implementation = "flash_attention_2"
+-        config._flash_attn_2_enabled = True
++        config._attn_implementation = _ATTN_IMPLEMENTATION
++        config._flash_attn_2_enabled = _ATTN_IMPLEMENTATION == "flash_attention_2"
+         super(LlamaForCausalLM, self).__init__(config)
+         self.model = LlavaLlamaModel(config)
+         # assert self.model._use_flash_attention_2 == True
+@@ -103,7 +109,7 @@ class LlavaLlamaForCausalLM(LlamaForCausalLM, LlavaMetaForCausalLM):
+                 images
+             )
+ 
+-        return super().forward(
++        forward_kwargs = dict(
+             input_ids=input_ids,
+             attention_mask=attention_mask,
+             position_ids=position_ids,
+@@ -114,8 +120,10 @@ class LlavaLlamaForCausalLM(LlamaForCausalLM, LlavaMetaForCausalLM):
+             output_attentions=output_attentions,
+             output_hidden_states=output_hidden_states,
+             return_dict=return_dict,
+-            cache_position = cache_position
+         )
++        if cache_position is not None:
++            forward_kwargs["cache_position"] = cache_position
++        return super().forward(**forward_kwargs)
+ 
+     @torch.no_grad()
+     def generate(

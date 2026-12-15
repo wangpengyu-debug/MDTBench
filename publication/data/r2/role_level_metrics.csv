@@ -1,0 +1,133 @@
+model_name,canonical_role,support,tp,fn,recall
+claude-opus-4-8,Thoracic Surgery,102,72,30,0.7058823529411765
+claude-opus-4-8,Medical Genetics,111,90,21,0.8108108108108109
+claude-opus-4-8,Nuclear Medicine,112,103,9,0.9196428571428572
+claude-opus-4-8,Pathology,340,298,42,0.8764705882352941
+claude-opus-4-8,Radiology,670,656,14,0.9791044776119404
+claude-opus-4-8,Neurology,147,145,2,0.9863945578231292
+claude-opus-4-8,Pulmonology,151,146,5,0.9668874172185432
+claude-opus-4-8,Internal Medicine,442,5,437,0.0113122171945701
+claude-opus-4-8,Infectious Diseases,285,198,87,0.6947368421052632
+claude-opus-4-8,Pharmacy,333,25,308,0.075075075075075
+claude-opus-4-8,Pediatrics,156,96,60,0.6153846153846154
+claude-opus-4-8,Cardiology,132,120,12,0.9090909090909092
+claude-sonnet-4-6,Thoracic Surgery,102,53,49,0.5196078431372549
+claude-sonnet-4-6,Medical Genetics,111,92,19,0.8288288288288288
+claude-sonnet-4-6,Nuclear Medicine,112,102,10,0.9107142857142856
+claude-sonnet-4-6,Pathology,341,293,48,0.8592375366568915
+claude-sonnet-4-6,Radiology,671,662,9,0.9865871833084948
+claude-sonnet-4-6,Neurology,147,147,0,1.0
+claude-sonnet-4-6,Pulmonology,152,149,3,0.9802631578947368
+claude-sonnet-4-6,Internal Medicine,443,19,424,0.0428893905191873
+claude-sonnet-4-6,Infectious Diseases,286,222,64,0.7762237762237763
+claude-sonnet-4-6,Pharmacy,334,73,261,0.218562874251497
+claude-sonnet-4-6,Pediatrics,156,104,52,0.6666666666666666
+claude-sonnet-4-6,Cardiology,132,125,7,0.946969696969697
+gemini-3.5-flash,Thoracic Surgery,102,61,41,0.5980392156862745
+gemini-3.5-flash,Medical Genetics,111,81,30,0.7297297297297297
+gemini-3.5-flash,Nuclear Medicine,112,64,48,0.5714285714285714
+gemini-3.5-flash,Pathology,341,280,61,0.8211143695014663
+gemini-3.5-flash,Radiology,671,634,37,0.9448584202682564
+gemini-3.5-flash,Neurology,147,142,5,0.9659863945578232
+gemini-3.5-flash,Pulmonology,152,139,13,0.9144736842105264
+gemini-3.5-flash,Internal Medicine,443,1,442,0.0022573363431151
+gemini-3.5-flash,Infectious Diseases,286,151,135,0.527972027972028
+gemini-3.5-flash,Pharmacy,334,7,327,0.0209580838323353
+gemini-3.5-flash,Pediatrics,156,123,33,0.7884615384615384
+gemini-3.5-flash,Cardiology,132,112,20,0.8484848484848485
+gpt-5.5,Thoracic Surgery,102,81,21,0.7941176470588235
+gpt-5.5,Medical Genetics,111,89,22,0.8018018018018018
+gpt-5.5,Nuclear Medicine,112,97,15,0.8660714285714286
+gpt-5.5,Pathology,341,282,59,0.8269794721407625
+gpt-5.5,Radiology,671,634,37,0.9448584202682564
+gpt-5.5,Neurology,147,145,2,0.9863945578231292
+gpt-5.5,Pulmonology,152,149,3,0.9802631578947368
+gpt-5.5,Internal Medicine,443,3,440,0.0067720090293453
+gpt-5.5,Infectious Diseases,286,215,71,0.7517482517482518
+gpt-5.5,Pharmacy,334,44,290,0.1317365269461078
+gpt-5.5,Pediatrics,156,62,94,0.3974358974358974
+gpt-5.5,Cardiology,132,118,14,0.8939393939393939
+FreedomIntelligence/HuatuoGPT-Vision-34B,Thoracic Surgery,89,0,89,0.0
+FreedomIntelligence/HuatuoGPT-Vision-34B,Medical Genetics,104,55,49,0.5288461538461539
+FreedomIntelligence/HuatuoGPT-Vision-34B,Nuclear Medicine,105,29,76,0.2761904761904762
+FreedomIntelligence/HuatuoGPT-Vision-34B,Pathology,302,163,139,0.5397350993377483
+FreedomIntelligence/HuatuoGPT-Vision-34B,Radiology,610,602,8,0.9868852459016394
+FreedomIntelligence/HuatuoGPT-Vision-34B,Neurology,141,129,12,0.9148936170212766
+FreedomIntelligence/HuatuoGPT-Vision-34B,Pulmonology,140,138,2,0.9857142857142858
+FreedomIntelligence/HuatuoGPT-Vision-34B,Internal Medicine,402,0,402,0.0
+FreedomIntelligence/HuatuoGPT-Vision-34B,Infectious Diseases,265,80,185,0.3018867924528302
+FreedomIntelligence/HuatuoGPT-Vision-34B,Pharmacy,308,9,299,0.0292207792207792
+FreedomIntelligence/HuatuoGPT-Vision-34B,Pediatrics,151,35,116,0.2317880794701986
+FreedomIntelligence/HuatuoGPT-Vision-34B,Cardiology,116,104,12,0.896551724137931
+ZJU-AI4H/Hulu-Med-30A3,Thoracic Surgery,102,32,70,0.3137254901960784
+ZJU-AI4H/Hulu-Med-30A3,Medical Genetics,111,78,33,0.7027027027027027
+ZJU-AI4H/Hulu-Med-30A3,Nuclear Medicine,112,53,59,0.4732142857142857
+ZJU-AI4H/Hulu-Med-30A3,Pathology,341,289,52,0.8475073313782991
+ZJU-AI4H/Hulu-Med-30A3,Radiology,671,633,38,0.9433681073025336
+ZJU-AI4H/Hulu-Med-30A3,Neurology,147,140,7,0.9523809523809524
+ZJU-AI4H/Hulu-Med-30A3,Pulmonology,152,144,8,0.9473684210526316
+ZJU-AI4H/Hulu-Med-30A3,Internal Medicine,443,9,434,0.0203160270880361
+ZJU-AI4H/Hulu-Med-30A3,Infectious Diseases,286,153,133,0.534965034965035
+ZJU-AI4H/Hulu-Med-30A3,Pharmacy,334,15,319,0.0449101796407185
+ZJU-AI4H/Hulu-Med-30A3,Pediatrics,156,31,125,0.1987179487179487
+ZJU-AI4H/Hulu-Med-30A3,Cardiology,132,115,17,0.8712121212121212
+lingshu-medical-mllm/Lingshu-32B,Thoracic Surgery,102,26,76,0.2549019607843137
+lingshu-medical-mllm/Lingshu-32B,Medical Genetics,111,64,47,0.5765765765765766
+lingshu-medical-mllm/Lingshu-32B,Nuclear Medicine,112,21,91,0.1875
+lingshu-medical-mllm/Lingshu-32B,Pathology,341,245,96,0.718475073313783
+lingshu-medical-mllm/Lingshu-32B,Radiology,671,574,97,0.8554396423248882
+lingshu-medical-mllm/Lingshu-32B,Neurology,147,129,18,0.8775510204081632
+lingshu-medical-mllm/Lingshu-32B,Pulmonology,152,134,18,0.881578947368421
+lingshu-medical-mllm/Lingshu-32B,Internal Medicine,443,5,438,0.0112866817155756
+lingshu-medical-mllm/Lingshu-32B,Infectious Diseases,286,149,137,0.5209790209790209
+lingshu-medical-mllm/Lingshu-32B,Pharmacy,334,9,325,0.0269461077844311
+lingshu-medical-mllm/Lingshu-32B,Pediatrics,156,80,76,0.5128205128205128
+lingshu-medical-mllm/Lingshu-32B,Cardiology,132,109,23,0.8257575757575758
+meta-llama/llama-4-maverick,Thoracic Surgery,102,51,51,0.5
+meta-llama/llama-4-maverick,Medical Genetics,111,52,59,0.4684684684684684
+meta-llama/llama-4-maverick,Nuclear Medicine,112,41,71,0.3660714285714285
+meta-llama/llama-4-maverick,Pathology,341,253,88,0.7419354838709677
+meta-llama/llama-4-maverick,Radiology,671,607,64,0.9046199701937406
+meta-llama/llama-4-maverick,Neurology,147,141,6,0.9591836734693876
+meta-llama/llama-4-maverick,Pulmonology,152,141,11,0.9276315789473684
+meta-llama/llama-4-maverick,Internal Medicine,443,1,442,0.0022573363431151
+meta-llama/llama-4-maverick,Infectious Diseases,286,100,186,0.3496503496503496
+meta-llama/llama-4-maverick,Pharmacy,334,2,332,0.0059880239520958
+meta-llama/llama-4-maverick,Pediatrics,156,23,133,0.1474358974358974
+meta-llama/llama-4-maverick,Cardiology,132,110,22,0.8333333333333334
+qwen/qwen3.7-plus,Thoracic Surgery,102,15,87,0.1470588235294117
+qwen/qwen3.7-plus,Medical Genetics,111,76,35,0.6846846846846847
+qwen/qwen3.7-plus,Nuclear Medicine,112,53,59,0.4732142857142857
+qwen/qwen3.7-plus,Pathology,341,277,64,0.8123167155425219
+qwen/qwen3.7-plus,Radiology,671,628,43,0.9359165424739196
+qwen/qwen3.7-plus,Neurology,147,144,3,0.979591836734694
+qwen/qwen3.7-plus,Pulmonology,152,138,14,0.9078947368421052
+qwen/qwen3.7-plus,Internal Medicine,443,2,441,0.0045146726862302
+qwen/qwen3.7-plus,Infectious Diseases,286,132,154,0.4615384615384615
+qwen/qwen3.7-plus,Pharmacy,334,8,326,0.0239520958083832
+qwen/qwen3.7-plus,Pediatrics,156,31,125,0.1987179487179487
+qwen/qwen3.7-plus,Cardiology,132,116,16,0.8787878787878788
+qwen/qwen3-vl-235b-a22b-instruct,Thoracic Surgery,102,16,86,0.1568627450980392
+qwen/qwen3-vl-235b-a22b-instruct,Medical Genetics,111,66,45,0.5945945945945946
+qwen/qwen3-vl-235b-a22b-instruct,Nuclear Medicine,112,70,42,0.625
+qwen/qwen3-vl-235b-a22b-instruct,Pathology,341,277,64,0.8123167155425219
+qwen/qwen3-vl-235b-a22b-instruct,Radiology,671,634,37,0.9448584202682564
+qwen/qwen3-vl-235b-a22b-instruct,Neurology,147,144,3,0.979591836734694
+qwen/qwen3-vl-235b-a22b-instruct,Pulmonology,152,149,3,0.9802631578947368
+qwen/qwen3-vl-235b-a22b-instruct,Internal Medicine,443,1,442,0.0022573363431151
+qwen/qwen3-vl-235b-a22b-instruct,Infectious Diseases,286,134,152,0.4685314685314685
+qwen/qwen3-vl-235b-a22b-instruct,Pharmacy,334,9,325,0.0269461077844311
+qwen/qwen3-vl-235b-a22b-instruct,Pediatrics,156,44,112,0.282051282051282
+qwen/qwen3-vl-235b-a22b-instruct,Cardiology,132,122,10,0.9242424242424242
+qwen/qwen3-vl-30b-a3b-instruct,Thoracic Surgery,102,10,92,0.0980392156862745
+qwen/qwen3-vl-30b-a3b-instruct,Medical Genetics,111,78,33,0.7027027027027027
+qwen/qwen3-vl-30b-a3b-instruct,Nuclear Medicine,112,76,36,0.6785714285714286
+qwen/qwen3-vl-30b-a3b-instruct,Pathology,341,291,50,0.8533724340175953
+qwen/qwen3-vl-30b-a3b-instruct,Radiology,671,634,37,0.9448584202682564
+qwen/qwen3-vl-30b-a3b-instruct,Neurology,147,141,6,0.9591836734693876
+qwen/qwen3-vl-30b-a3b-instruct,Pulmonology,152,147,5,0.9671052631578948
+qwen/qwen3-vl-30b-a3b-instruct,Internal Medicine,443,22,421,0.0496613995485327
+qwen/qwen3-vl-30b-a3b-instruct,Infectious Diseases,286,169,117,0.5909090909090909
+qwen/qwen3-vl-30b-a3b-instruct,Pharmacy,334,19,315,0.0568862275449101
+qwen/qwen3-vl-30b-a3b-instruct,Pediatrics,156,108,48,0.6923076923076923
+qwen/qwen3-vl-30b-a3b-instruct,Cardiology,132,119,13,0.9015151515151516

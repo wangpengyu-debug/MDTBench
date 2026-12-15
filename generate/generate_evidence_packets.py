@@ -32,7 +32,7 @@ try:
 except ImportError:  # pragma: no cover
     tqdm = None
 
-ROOT = Path("/srv2/pwan0442/mdt-genai")
+ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_FILTERED_INDEX_CSV = ROOT / "generate" / "year_filtered_after_2019" / "index.csv"
 DEFAULT_DATASET_ROOT = ROOT / "generate" / "mdt_transcript_dataset"
 DEFAULT_MODEL = "gpt-5"

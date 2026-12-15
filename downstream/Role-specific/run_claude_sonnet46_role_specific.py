@@ -42,7 +42,7 @@ except ImportError:  # pragma: no cover
     tqdm = None
 
 
-ROOT = Path("/srv2/pwan0442/mdt-genai")
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATASET_ROOT = ROOT / "MDTBench_dataset"
 DEFAULT_INDEX_JSONL = ROOT / "MDTBench_dataset/runs/2025/mdt_index.jsonl"
 DEFAULT_IMAGE_ROOT = ROOT / "MDTBench_dataset/extracted_images"

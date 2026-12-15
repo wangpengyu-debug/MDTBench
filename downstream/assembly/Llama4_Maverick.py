@@ -22,8 +22,8 @@ except ImportError:
     BackoffStrategy = None
     RetryConfig = None
 
-PROJECT_ROOT = Path('/srv2/pwan0442/mdt-genai')
-CLASSIFICATION_DIR = PROJECT_ROOT / 'downstream' / 'Classification'
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+CLASSIFICATION_DIR = PROJECT_ROOT / 'downstream' / 'assembly'
 DATASET_ROOT = PROJECT_ROOT / 'MDTBench_dataset'
 
 MODEL_NAME = 'meta-llama/llama-4-maverick'

@@ -30,3 +30,13 @@ results/
 
 # PDFs
 *.pdf
+
+# Archival results: publish only the explicit publication/ bundle.
+downstream/assembly/outputs/
+downstream/summarization/output/
+downstream/Role-specific/output/
+publication/derived/
+publication/figures/**/*.png
+figure/clinical_validation*
+figure/test1*
+figure/test2*

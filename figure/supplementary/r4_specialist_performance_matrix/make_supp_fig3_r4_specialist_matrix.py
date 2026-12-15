@@ -25,16 +25,16 @@ import pandas as pd
 
 BASE = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE.parents[2]
-R4_RESULTS = PROJECT_ROOT / "plot" / "R4" / "results_intersection_285_qwen37plus"
+R4_RESULTS = PROJECT_ROOT / "publication/data/r4"
 TURN_SCORES = R4_RESULTS / "turn_level_scores.csv"
 MODEL_SUMMARY = R4_RESULTS / "R4_model_primary_summary.csv"
 SPECIALIST_SUMMARY = R4_RESULTS / "R4_specialty_summary.csv"
 R4_INPUT_AUDIT = R4_RESULTS / "R4_input_audit.json"
 STALE_HEATMAP_CONFIG = R4_RESULTS / "specialist_heatmap_configuration.json"
 
-FIGURE_DIR = BASE / "figures"
-SOURCE_DIR = BASE / "source_data"
-LOG_DIR = BASE / "logs"
+FIGURE_DIR = PROJECT_ROOT / "publication/figures/supp_fig4"
+SOURCE_DIR = PROJECT_ROOT / "publication/derived/supp_fig4"
+LOG_DIR = SOURCE_DIR
 
 FINAL_MODEL_COUNT = 11
 FINAL_COMMON_TURNS = 1_722
@@ -49,6 +49,15 @@ FAMILY_COLORS = {
     "Closed-source general": "#0072B2",
     "Open-source general": "#E69F00",
     "Medical LVLM": "#CC79A7",
+}
+FAMILY_LABELS = {
+    "Closed-source general": "Proprietary general-purpose",
+    "Open-source general": "Open-weight general-purpose",
+    "Medical LVLM": "Medically specialised",
+}
+DISPLAY_NAME_FIX = {
+    "Qwen 3.7 Plus": "Qwen3.7-Plus",
+    "HuatuoGPT-34B": "HuatuoGPT-Vision-34B",
 }
 CMAP_NAME = "YlGnBu"
 VMIN = 0.0
@@ -169,7 +178,9 @@ def audit_and_prepare() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     primary = primary.sort_values("mean_role_score", ascending=False).reset_index(drop=True)
     model_order = primary["model"].tolist()
     display_name = dict(zip(primary["model"], primary["display_name"]))
+    display_name = {model: DISPLAY_NAME_FIX.get(name, name) for model, name in display_name.items()}
     model_family = dict(zip(primary["model"], primary["model_family"]))
+    model_family[FINAL_PLUS_MODEL] = "Closed-source general"
 
     input_audit = read_json(R4_INPUT_AUDIT)
     specialist_order = [str(x) for x in input_audit.get("included_specialists", [])]
@@ -457,7 +468,7 @@ def draw_heatmap(cells: pd.DataFrame, support: pd.DataFrame, qc: dict[str, Any])
     colorbar = fig.colorbar(image, cax=cax)
     colorbar.set_ticks(np.linspace(0, 1, 6))
     colorbar.ax.tick_params(labelsize=6.2, width=0.7, length=2)
-    colorbar.set_label("Mean role-conditioned score", fontsize=6.7, labelpad=5)
+    colorbar.set_label("Mean participation score", fontsize=6.7, labelpad=5)
     colorbar.outline.set_linewidth(0.7)
 
     legend_handles = [
@@ -469,7 +480,7 @@ def draw_heatmap(cells: pd.DataFrame, support: pd.DataFrame, qc: dict[str, Any])
             markersize=5,
             markerfacecolor=color,
             markeredgecolor="none",
-            label=family,
+            label=FAMILY_LABELS[family],
         )
         for family, color in FAMILY_COLORS.items()
     ]

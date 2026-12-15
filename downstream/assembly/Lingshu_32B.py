@@ -17,7 +17,7 @@ from typing import Any, Iterable, Optional
 PROJECT_ROOT = Path(
     os.environ.get("MDT_GENAI_ROOT", Path(__file__).resolve().parents[2])
 ).expanduser()
-CLASSIFICATION_DIR = PROJECT_ROOT / "downstream" / "Classification"
+CLASSIFICATION_DIR = PROJECT_ROOT / "downstream" / "assembly"
 DATASET_ROOT = Path(
     os.environ.get("MDT_DATASET_ROOT", PROJECT_ROOT / "MDTBench_dataset")
 ).expanduser()

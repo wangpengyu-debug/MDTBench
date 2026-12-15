@@ -20,9 +20,9 @@ from typing import Any
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parents[1]
-CLASSIFICATION_DIR = PROJECT_ROOT / "downstream" / "Classification"
+CLASSIFICATION_DIR = PROJECT_ROOT / "downstream" / "assembly"
 COMMON_SCRIPT = SCRIPT_DIR / "Hulu-Med-30A3_summarization.py"
-HUATUO_CODE_DIR = CLASSIFICATION_DIR / "third_party" / "HuatuoGPT-Vision"
+HUATUO_CODE_DIR = CLASSIFICATION_DIR / "vendor" / "HuatuoGPT-Vision"
 
 MODEL_NAME = "FreedomIntelligence/HuatuoGPT-Vision-34B"
 DEFAULT_MODEL_PATH = Path(

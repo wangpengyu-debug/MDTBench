@@ -1,0 +1,54 @@
+{
+  "global_evidence_packet": {
+    "presentation_and_clinical_findings": [
+      "Female in her early 40s.",
+      "Collapsed in primary care after a 4-week history of progressive breathlessness, dry non-productive cough, and chest tightness.",
+      "Family history: Ehlers-Danlos syndrome, rheumatoid arthritis, and maternal family history of cardiomyopathy and cardiac death.",
+      "Later developed significant weakness and paraesthesia of both legs with urinary incontinence, and weakness in shoulder abduction and hip flexors."
+    ],
+    "diagnostic_evidence": {
+      "laboratory": [
+        "Elevated erythrocyte sedimentation rate.",
+        "Elevated C-reactive protein.",
+        "Elevated ferritin.",
+        "Troponin T 37 ng/L (mildly elevated).",
+        "Brain natriuretic peptide 717 pmol/L.",
+        "Creatine kinase 80 U/L (within normal range)."
+      ],
+      "microbiology_or_serology": [
+        "Autoimmune screen negative.",
+        "Vasculitis screen negative.",
+        "Respiratory viral screen negative.",
+        "Blood-borne viral screen including HIV and hepatitis negative."
+      ],
+      "imaging_findings": [
+        "Chest radiograph: patchy bilateral infiltrates and cardiomegaly.",
+        "Chest radiograph (Figure 1): diffuse reticulonodular opacification with prominent hilar structures.",
+        "CT thorax (trauma scan): mediastinal and hilar lymphadenopathy, nodularity, and bi-apical atelectasis.",
+        "CT thorax (Figure 1): marked biapical nodularity with hilar lymphadenopathy and cystic-like parenchymal changes.",
+        "FDG PET-CT: absence of myocardial FDG uptake.",
+        "FDG PET-CT (Figure 2): marked diffuse FDG avidity in biapical and mid-lung zones with patchy consolidative and perifissural spiculated nodules; active bilateral hilar and mediastinal involvement; cardiomegaly noted.",
+        "CT coronary angiography: no coronary calcification.",
+        "Cardiac MRI ventricular volume studies: moderate global biventricular systolic dysfunction with elevated native T1 times.",
+        "MRI brain and whole spine: no abnormalities to explain proximal/pelvic weakness; symmetrical paraspinal muscle atrophy in thoracic and lumbar spine.",
+        "Transthoracic echocardiogram: global hypokinesia with severe left ventricular systolic dysfunction; estimated ejection fraction ~25%."
+      ],
+      "functional_tests": [
+        "Pulmonary function tests: restrictive pattern with FEV1 1.98 L (53% predicted), FVC 51% predicted, FEV1/FVC ratio 92.1%, TLCO 4.95 mM/min/kPa (67% predicted), Kco 1.41 mM/min/kPa/L, alveolar ventilation 3.51 L (70% predicted).",
+        "Symptom-limited 12‑W incremental cardiopulmonary exercise test: moderate reduction in aerobic and functional capacities with impaired gaseous exchange as a prominent limiting factor."
+      ],
+      "pathology_or_histology": [],
+      "genetics_or_molecular": [
+        "LMNAc.669_670DEL p(GLU223FS) gene variant detected."
+      ],
+      "other_tests": [
+        "ECG on admission: new atrial fibrillation.",
+        "Nerve conduction study and electromyography of paraspinal and proximal muscles: no evidence of myopathy.",
+        "No evidence of peripheral neuropathy on testing."
+      ]
+    }
+  },
+  "extraction_metadata": {
+    "contains_reference_mdt_turns": false
+  }
+}
